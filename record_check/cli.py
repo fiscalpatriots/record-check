@@ -93,10 +93,13 @@ def report_moves(data, before, now, fail_on, runs_with_keys):
     found = judge.moves(data, before, now)
     print(f"{some(len(found), 'answer')} moved." if found else "No answer moved.")
     for m in found:
-        label = m["kind"].upper() if m["kind"] in judge.FAIL_ON["harmful"] else m["kind"]
+        label = m["kind"].upper() if m["kind"] in judge.FAIL_ON[judge.DEFAULT_FAIL_ON] else m["kind"]
         print(f"  {m['case']['id']}  {judge.show(m['before']['answer'])} -> {judge.show(m['now']['answer'])}  {label}")
         if m["kind"] != judge.BETTER:
             print_case(m["case"], m["now"])
+    lost = [m["case"]["id"] for m in found if m["kind"] == judge.LOST]
+    if lost:
+        print(f'Right answers that became "cannot read": {", ".join(lost)}')
     both = judge.wrong_in_both(data, before, now)
     if both:
         print(f"Wrong in both runs, which a plain comparison of outputs cannot show: {', '.join(both)}")
@@ -130,7 +133,7 @@ def report_moves(data, before, now, fail_on, runs_with_keys):
         return FAILED
     worse = Counter(m["kind"] for m in found if m["kind"] in judge.FAIL_ON["worse"])
     if worse:
-        print(f"CHECK PASSED, but some answers got worse: {tally(worse)}. To stop on these, add --fail-on worse.")
+        print(f"CHECK PASSED, but some answers got worse: {tally(worse)}. To stop on these, use --fail-on worse.")
     else:
         print("CHECK PASSED.")
     return PASSED
@@ -273,10 +276,10 @@ def build_parser():
         p.add_argument("--docs", help='folder with the documents (default: "documents" beside the case file)')
 
     def add_fail_on(p):
-        p.add_argument("--fail-on", choices=list(judge.FAIL_ON), default="harmful",
-                       help="harmful: a right answer turned wrong, or an answer given where the document states none "
-                            "(default). worse: also a right answer lost, or a new wrong answer. any: any answer that "
-                            "moved.")
+        p.add_argument("--fail-on", choices=list(judge.FAIL_ON), default=judge.DEFAULT_FAIL_ON,
+                       help="right-lost (default): a right answer turned wrong or became cannot read, or an answer is "
+                            "given where the document states none. wrong-only: the same, but a right answer that became "
+                            "cannot read passes. worse: also a new wrong answer. any: any answer that moved.")
 
     p = add("run", cmd_run, "Run a reader on every case and report right, wrong or cannot read.")
     p.add_argument("cases", help="the case file")

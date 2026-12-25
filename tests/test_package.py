@@ -487,10 +487,27 @@ class Checks(Workspace):
         self.assertEqual(code, 1)
         self.assertIn("RIGHT ANSWER TURNED WRONG", out)
 
-    def test_a_lost_answer_fails_only_when_asked(self):
+    def test_a_right_answer_that_becomes_cannot_read_fails_and_is_named(self):
         code, out, _ = self.check("return None")
+        self.assertEqual(code, 1)
+        self.assertIn("  c1  640 -> no answer  RIGHT ANSWER LOST\n", out)
+        self.assertIn('Right answers that became "cannot read": c1, c2\n', out)
+        self.assertIn("CHECK FAILED: 2 right answers lost.", out)
+        self.assertEqual(self.check("return None", "--fail-on", "right-lost")[0], 1)
+
+    def test_one_lost_answer_is_enough_to_fail(self):
+        (self.folder / "documents" / "c2.txt").write_text("In all, 640 patients.", encoding="utf-8")
+        code, out, _ = self.check("return None if '338' in text else 640")
+        self.assertEqual(code, 1)
+        self.assertIn('Right answers that became "cannot read": c1\n', out)
+        self.assertIn("CHECK FAILED: 1 right answer lost.", out)
+
+    def test_a_lost_answer_passes_only_with_wrong_only(self):
+        code, out, _ = self.check("return None", "--fail-on", "wrong-only")
         self.assertEqual(code, 0)
+        self.assertIn('Right answers that became "cannot read": c1, c2\n', out)
         self.assertIn("CHECK PASSED, but some answers got worse: 2 right answers lost.", out)
+        self.assertEqual(self.check("return 338", "--fail-on", "wrong-only")[0], 1)
         self.assertEqual(self.check("return None", "--fail-on", "worse")[0], 1)
         self.assertEqual(self.check("return None", "--fail-on", "any")[0], 1)
 
@@ -508,6 +525,9 @@ class Checks(Workspace):
     def test_a_run_with_lost_answers_does_not_replace_the_saved_run(self):
         before = self.saved.read_bytes()
         code, out, _ = self.check("return None", "--save", self.saved)
+        self.assertEqual((code, self.saved.read_bytes()), (1, before))
+        self.assertIn("Not saved: a failed check", out)
+        code, out, _ = self.check("return None", "--fail-on", "wrong-only", "--save", self.saved)
         self.assertEqual((code, self.saved.read_bytes()), (0, before))
         self.assertIn("Not saved: some answers got worse", out)
 

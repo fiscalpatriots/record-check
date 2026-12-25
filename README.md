@@ -1,6 +1,6 @@
 # Record Check
 
-Record Check tests programs that read a stated fact out of many documents, such as how many people a study enrolled. You give it documents, questions and answers that people have read. It runs your program on every case, reports each answer as right, wrong or "cannot read," and fails the check when a right answer turns wrong.
+Record Check tests programs that read a stated fact out of many documents, such as how many people a study enrolled. You give it documents, questions and answers that people have read. It runs your program on every case, reports each answer as right, wrong or "cannot read," and fails the check when a right answer turns wrong or becomes "cannot read."
 
 **Status: version 0.1.0, a first working version.** AI tools wrote the code, the tests and these pages. A separate AI session, new to the project, then followed this page, tried to break the package and corrected what it found. No software professional has reviewed any of it.
 
@@ -107,16 +107,27 @@ record-check run cases.json --reader my_reader.py:read --against saved-run.json
 | Exit code | Meaning |
 |---|---|
 | 0 | The check passed. Without a `documents` folder, `verify` looks only at the case file, and says so. |
-| 1 | The check failed. A right answer turned wrong, the program now gives an answer where the document states none, or an answer in the case file was changed or taken out since the saved run. `compare` also fails when the later run leaves out a case. `verify` fails when a document has changed or does not hold the words quoted from it. |
+| 1 | The check failed. A right answer turned wrong or became "cannot read", the program now gives an answer where the document states none, or an answer in the case file was changed or taken out since the saved run. `compare` also fails when the later run leaves out a case. `verify` fails when a document has changed or does not hold the words quoted from it. |
 | 2 | The check could not be run, for example because a document is missing, the program crashed, or the case file no longer matches its fingerprint. |
 
-By default, a right answer that becomes "cannot read" and a new wrong answer are listed but do not fail the check. With `--fail-on worse` they do. With `--fail-on any`, every answer that moved fails it.
+`--fail-on` sets which moved answers fail the check. Every answer that moved is listed whatever you choose, and right answers that became "cannot read" are also named on a line of their own.
+
+| Option | A right answer turned wrong, or an answer where the document states none | A right answer became "cannot read" | "Cannot read" became a wrong answer | Any other move |
+|---|---|---|---|---|
+| `--fail-on right-lost` (the default) | fails | fails | passes | passes |
+| `--fail-on wrong-only` | fails | passes | passes | passes |
+| `--fail-on worse` | fails | fails | fails | passes |
+| `--fail-on any` | fails | fails | fails | fails |
+
+Choose `wrong-only` if your team accepts a program that reads less, as long as it does not read wrongly. When the check passes although answers got worse, its last line says so.
 
 `--fail-on any` is a plain comparison of saved outputs, which needs no confirmed answers and would have caught this rewrite too. The answers add two things: they show which of the five moves did harm, and they show the four trials that both versions got wrong.
 
 ## Limits
 
-- **The evidence is one small pilot.** It has 50 trials, one rewrite and one harmful change. It does not show that this check finds more than a plain comparison, or that confirming answers pays for itself.
+- **The evidence is small.** The example here has 50 trials, one rewrite and one harmful change. It does not show that this check finds more than a plain comparison, or that confirming answers pays for itself.
+- **A second pilot did not settle that either.** On 25 December 2026, AI tools made 24 more rewrites of version 1 and ran and counted the test on the same 50 trials. No person has checked it, and its files are not in this package. Of the 23 rewrites that ran, four turned a right answer wrong. One of them repeated the 2,393 to 1,267 error while passing all of its own tests. Record Check caught all four, but so did a plain comparison of outputs, which needs no confirmed answers. The plain comparison also gave five false warnings and left 169 answers to inspect, against none and 32 for Record Check. A narrower comparison, which looks only at numbers replaced by other numbers, caught all four too, with two false warnings and 40 answers to inspect, and nothing to confirm first. The answers on file also decided what counted as harm, which favors Record Check. Its figures were counted under the setting now called `wrong-only`, not today's default. Four harmful rewrites are too few to settle anything.
+- **One kind of worse answer passes by default.** If the document states the answer, and the program used to say "cannot read" but now gives a wrong one, the check lists it and passes. To stop on these, use `--fail-on worse`.
 - **The example answers had one quick check by one person.** The AI tool that first read them also wrote both rules, and it had seen the registry numbers. The person who checked them owns this project, and five of his first answers were different. Do not use them as a standard for other work.
 - **"Right" means equal to the case file.** If the case file is wrong, so is the report. Every report says so, whoever confirmed the answers. It begins with how many were confirmed, by how many people, and how many only after the person had seen another answer. It does not say how carefully they read; `read_by` in the case file does.
 - **The tool cannot tell whether a person really read a document.** It only refuses "confirmed by two people" unless the case names two different people.

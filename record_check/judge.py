@@ -28,7 +28,13 @@ KINDS = {
 ORDER = [HARMFUL, UNFOUNDED, LOST, NEW_WRONG, STILL_WRONG, BETTER]
 
 # --fail-on: which moves make the check fail.
-FAIL_ON = {"harmful": {HARMFUL, UNFOUNDED}, "worse": {HARMFUL, UNFOUNDED, LOST, NEW_WRONG}, "any": set(ORDER)}
+FAIL_ON = {
+    "wrong-only": {HARMFUL, UNFOUNDED},
+    "right-lost": {HARMFUL, UNFOUNDED, LOST},
+    "worse": {HARMFUL, UNFOUNDED, LOST, NEW_WRONG},
+    "any": set(ORDER),
+}
+DEFAULT_FAIL_ON = "right-lost"
 
 
 def _form(answer, key):

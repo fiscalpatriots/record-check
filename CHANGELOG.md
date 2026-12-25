@@ -11,7 +11,7 @@ First working version.
 - A status for an answer that a person confirmed only after seeing another one, "confirmed by one person after seeing another answer". Reports count it on a line of its own. The five trial answers above carry it.
 - Every report prints the caution that "right" means only "equal to the answer in the case file", whatever the status.
 - A made-up example that needs no download.
-- Tests, and a workflow file for GitHub Actions. All seven jobs passed on 25 December 2026: Windows, Mac and Linux with Python 3.9 and 3.14, and the trial example on Linux. That run came just before the record of who read the answers was added to the case file, the pages and the tests, and before the new status and the caution on every report.
+- Tests, and a workflow file for GitHub Actions. All seven jobs passed on 25 December 2026: Windows, Mac and Linux with Python 3.9 and 3.14, and the trial example on Linux. That run came just before the record of who read the answers was added to the case file, the pages and the tests, and before the new status, the caution on every report and the new default below.
 
 Corrected before release, after a separate AI session installed it from the README and tried to break it:
 
@@ -22,5 +22,10 @@ Corrected before release, after a separate AI session installed it from the READ
 - Case files with a field written twice, documents that are empty or in another encoding, commands that print nothing or text in another encoding, and quotes that begin or end inside a number are refused.
 - Commands are found as the terminal finds them on Windows, and a command that takes too long is stopped with everything it started.
 - The download script fetches again a file that was cut short.
+
+Corrected before release, after a pilot of 24 more AI rewrites of the trial rule, on 25 December 2026:
+
+- A right answer that becomes "cannot read" now fails the check by default, and those answers are named on a line of their own. The pilot found the fault: three rewrites turned 1, 14 and all 32 right answers into "cannot read", and the check passed all three.
+- `--fail-on wrong-only` keeps the old behavior. The new default is called `right-lost`. The old name, `harmful`, is gone, so a command that uses it stops with a message instead of changing its meaning.
 
 AI tools wrote this version. No software professional has reviewed it.

@@ -48,6 +48,8 @@ Not every "cannot read" is a failure. Five abstracts state no total, so there "c
 
 Five answers moved. Four got better: trials 12, 29, 47 and 48. In trial 26, a correct 2,393 patients became 1,267, the number of men. Both versions fail the same unit test, so the unit tests show no difference.
 
+The check of version 2 fails for one reason, trial 26. No right answer became "cannot read"; that would also fail it, unless you add `--fail-on wrong-only`. Trial 12 did become "cannot read", but there the abstract states no total, so that is the right response.
+
 The registry alone would not have shown the error. It lists 2,400 people for trial 26, so both answers differ from it. The first 20 trials, the set frozen for this comparison, would have missed it too.
 
 ## Files
