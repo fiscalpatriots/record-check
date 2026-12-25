@@ -1,9 +1,9 @@
 {
   "format": "record-check cases 1",
   "name": "clinical trial enrollment, pilot of December 2026",
-  "about": "Fifty randomized trials, in the order they were drawn. NO PERSON HAS CONFIRMED ANY OF THESE ANSWERS. An AI tool read them on 24 December 2026 and picked the supporting words on 25 December 2026. The same AI tool wrote the two rules under test. A null answer means the abstract states no total. The other_record is the number in the public trial registry, taken on 24 December 2026.",
+  "about": "Fifty randomized trials, in the order they were drawn. An AI tool read the answers on 24 December 2026 and picked the supporting words on 25 December 2026. The same AI tool wrote the two rules under test. ONE PERSON, Khaled Alkurd, then made a quick check of all 50 on 25 December 2026, on a page that showed none of the AI tool's answers. His first answers agreed on 45 of 50. He changed the other five (trials 6, 12, 31, 38 and 43) after seeing the AI tool's answers, so 45 is the independent count, not 50. No second person has read them. A null answer means the abstract states no total. The other_record is the number in the public trial registry, taken on 24 December 2026.",
   "how_to_get_documents": "python examples/clinical_trials/download.py",
-  "fingerprint": "a0bf84979a50a81d96c018d4a1b9aeeb4af618711753467caf63bf97e6a7e37c",
+  "fingerprint": "fd3cfc2c35e4ae3376c657fd0dc82eea74b213fdedbaa0242d9d03f9307aeb0a",
   "cases": [
     {
       "id": "trial-01",
@@ -19,13 +19,19 @@
       "supporting_words": [
         "83 participants were enrolled"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -45,13 +51,19 @@
       "answer": null,
       "page": null,
       "supporting_words": [],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -73,13 +85,19 @@
       "supporting_words": [
         "30 spastic bilateral children"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -101,13 +119,19 @@
       "supporting_words": [
         "Fifty nine patients with CDD were randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -129,13 +153,19 @@
       "supporting_words": [
         "Ten participants"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -158,13 +188,25 @@
         "87 patients were included in the smartphone app group",
         "86 in the control group"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person after seeing another answer",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers. His first answer was different: 87",
+          "date": "2026-12-25"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "date": "2026-12-25",
+          "how": "second look, not independent: was shown his answer, the AI tool's answer and its reason, with the AI tool's answer recommended, and changed his from \"87\" to \"173\""
         }
       ],
       "other_record": {
@@ -187,13 +229,19 @@
       "supporting_words": [
         "233 total patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -215,13 +263,19 @@
       "supporting_words": [
         "Twenty healthy male CCK-4-sensitive volunteers"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -244,13 +298,19 @@
         "n = 7,398",
         "n = 40,727"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -271,13 +331,19 @@
       "answer": null,
       "page": null,
       "supporting_words": [],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -299,13 +365,19 @@
       "supporting_words": [
         "included 100 primiparas"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -327,13 +399,25 @@
       "supporting_words": [
         "24 subjects/condition"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person after seeing another answer",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial. His first answer was different: 24",
+          "date": "2026-12-25"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "date": "2026-12-25",
+          "how": "second look, not independent: was shown his answer, the AI tool's answer and its reason, with the AI tool's answer recommended, and changed his from \"24\" to \"the abstract does not say\""
         }
       ],
       "other_record": {
@@ -356,13 +440,19 @@
       "supporting_words": [
         "included 30 middle-aged"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -384,13 +474,19 @@
       "supporting_words": [
         "64 randomized study participants"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -412,13 +508,19 @@
       "supporting_words": [
         "Two hundred patients were prospectively randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -440,13 +542,19 @@
       "supporting_words": [
         "enrolled 19 patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -468,13 +576,19 @@
       "supporting_words": [
         "154 women randomised"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -496,13 +610,19 @@
       "supporting_words": [
         "Fifty patients were included"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -522,13 +642,19 @@
       "answer": null,
       "page": null,
       "supporting_words": [],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -550,13 +676,19 @@
       "supporting_words": [
         "158 subjects were randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -578,13 +710,19 @@
       "supporting_words": [
         "Eighteen women with PCOS participated"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -606,13 +744,19 @@
       "supporting_words": [
         "recruited 105 adults"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -634,13 +778,19 @@
       "supporting_words": [
         "Seventy-one patients were enrolled"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -662,13 +812,19 @@
       "supporting_words": [
         "24 patients were randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -690,13 +846,19 @@
       "supporting_words": [
         "73 patients enrolled"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -718,13 +880,19 @@
       "supporting_words": [
         "total of 2393 patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -747,13 +915,19 @@
       "supporting_words": [
         "46 patients undergoing PDT were randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -775,13 +949,19 @@
       "supporting_words": [
         "14 young healthy volunteers"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -803,13 +983,19 @@
       "supporting_words": [
         "340 participants"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -831,13 +1017,19 @@
       "supporting_words": [
         "Eighty adolescents"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -859,13 +1051,25 @@
       "supporting_words": [
         "Twenty-four chronic stroke survivors"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person after seeing another answer",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers. His first answer was different: the abstract does not say",
+          "date": "2026-12-25"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "date": "2026-12-25",
+          "how": "second look, not independent: was shown his answer, the AI tool's answer and its reason, with the AI tool's answer recommended, and changed his from \"the abstract does not say\" to \"24\""
         }
       ],
       "other_record": {
@@ -887,13 +1091,19 @@
       "supporting_words": [
         "63 patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -915,13 +1125,19 @@
       "supporting_words": [
         "Twenty-eight women"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -943,13 +1159,19 @@
       "supporting_words": [
         "Fifty patients with chronic pruritus were included"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -971,13 +1193,19 @@
       "supporting_words": [
         "One hundred and forty-six patients were randomly allocated"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -999,13 +1227,19 @@
       "supporting_words": [
         "78 pregnant women"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1027,13 +1261,19 @@
       "supporting_words": [
         "87 participants were randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1055,13 +1295,25 @@
       "supporting_words": [
         "72 were randomized"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person after seeing another answer",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers. His first answer was different: 604",
+          "date": "2026-12-25"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "date": "2026-12-25",
+          "how": "second look, not independent: was shown his answer, the AI tool's answer and its reason, with the AI tool's answer recommended, and changed his from \"604\" to \"72\""
         }
       ],
       "other_record": {
@@ -1084,13 +1336,19 @@
       "supporting_words": [
         "total of 87 children"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1112,13 +1370,19 @@
       "supporting_words": [
         "total of 308 patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1140,13 +1404,19 @@
       "supporting_words": [
         "Sixty-two adult patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1168,13 +1438,19 @@
       "supporting_words": [
         "randomly assigned 63 healthy young adults"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1196,13 +1472,25 @@
       "supporting_words": [
         "Thirty-four adults completed trial I"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person after seeing another answer",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers. His first answer was different: 68",
+          "date": "2026-12-25"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "date": "2026-12-25",
+          "how": "second look, not independent: was shown his answer, the AI tool's answer and its reason, with the AI tool's answer recommended, and changed his from \"68\" to \"the abstract does not say\""
         }
       ],
       "other_record": {
@@ -1226,13 +1514,19 @@
         "48 young adults",
         "1005 older adults"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1255,13 +1549,19 @@
       "supporting_words": [
         "38 patients with cervical myelopathy"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1284,13 +1584,19 @@
         "n=19",
         "n=20"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1313,13 +1619,19 @@
       "supporting_words": [
         "145 volunteers were enrolled"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1342,13 +1654,19 @@
       "supporting_words": [
         "262 patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers; he had earlier read a report that prints numbers for this trial",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1370,13 +1688,19 @@
       "supporting_words": [
         "49 patients"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {
@@ -1398,13 +1722,19 @@
       "supporting_words": [
         "24 participants"
       ],
-      "status": "not confirmed by a person",
+      "status": "confirmed by one person",
       "read_by": [
         {
           "who": "AI tool",
           "person": false,
           "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
           "date": "2026-12-24"
+        },
+        {
+          "who": "Khaled Alkurd",
+          "person": true,
+          "how": "quick check, not a full read: looked for the number and read the words around it, on a page that showed none of the AI tool's answers",
+          "date": "2026-12-25"
         }
       ],
       "other_record": {

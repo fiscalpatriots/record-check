@@ -2,7 +2,9 @@
 
 Record Check tests programs that read a stated fact out of many documents, such as how many people a study enrolled. You give it documents, questions and answers that people have read. It runs your program on every case, reports each answer as right, wrong or "cannot read," and fails the check when a right answer turns wrong.
 
-**Status: version 0.1.0, a first working version.** AI tools wrote the code, the tests and these pages. A separate AI session, new to the project, then followed this page, tried to break the package and corrected what it found. No software professional has reviewed any of it. The 50 answers in the clinical trial example were read by an AI tool, and **no person has confirmed them**.
+**Status: version 0.1.0, a first working version.** AI tools wrote the code, the tests and these pages. A separate AI session, new to the project, then followed this page, tried to break the package and corrected what it found. No software professional has reviewed any of it.
+
+**Who read the 50 answers in the clinical trial example.** An AI tool read them first. Then one person, Khaled Alkurd, made a quick check of all 50 abstracts: he looked for the number and read the words around it, on a page that showed none of the AI tool's answers. **His first answers agreed with the AI tool's on 45 of 50.** He then looked at the other five with both answers in front of him, and the AI tool's marked as recommended, and changed all five to the AI tool's. So the independent figure is 45, not 50. He had earlier read the pilot's report, which prints numbers for seven of the trials. This was not a full read, and no second person has checked the answers.
 
 ## A first result in five minutes
 
@@ -29,7 +31,9 @@ record-check compare examples/clinical_trials/runs/version-1.json examples/clini
 Part of what it prints:
 
 ```
-Answers in the case file: 50 of 50 not confirmed by a person.
+Answers in the case file: 45 of 50 confirmed by one person.
+Answers in the case file: 5 of 50 confirmed by one person after seeing another answer.
+CAUTION: here "right" means only "equal to the answer in the case file".
 
 Compared with the answers in the case file      before       now
   right                                             32        34
@@ -42,6 +46,8 @@ Compared with the answers in the case file      before       now
 
 CHECK FAILED: 1 right answer turned wrong. A person should look before this change goes in.
 ```
+
+The five on a line of their own are the answers that he changed after seeing the AI tool's. The report also says that the case file changed since the runs were saved. That change is the record of who read the answers. No answer changed.
 
 **3. See that the unit tests did not notice.** The same AI tool wrote 14 unit tests for both versions.
 
@@ -111,8 +117,8 @@ By default, a right answer that becomes "cannot read" and a new wrong answer are
 ## Limits
 
 - **The evidence is one small pilot.** It has 50 trials, one rewrite and one harmful change. It does not show that this check finds more than a plain comparison, or that confirming answers pays for itself.
-- **The example answers are not confirmed.** The AI tool that read them also wrote both rules, and it had seen the registry numbers. Do not use them as a standard for other work.
-- **"Right" means equal to the case file.** If the case file is wrong, so is the report. Every report says how many answers no person has confirmed.
+- **The example answers had one quick check by one person.** The AI tool that first read them also wrote both rules, and it had seen the registry numbers. The person who checked them owns this project, and five of his first answers were different. Do not use them as a standard for other work.
+- **"Right" means equal to the case file.** If the case file is wrong, so is the report. Every report says so, whoever confirmed the answers. It begins with how many were confirmed, by how many people, and how many only after the person had seen another answer. It does not say how carefully they read; `read_by` in the case file does.
 - **The tool cannot tell whether a person really read a document.** It only refuses "confirmed by two people" unless the case names two different people.
 - **It does not hide the answers.** They are in the case file, so a program that opens that file can copy them.
 - **It runs your program as it is.** Nothing holds that program back, so do not run a reader that you do not trust.
@@ -120,7 +126,7 @@ By default, a right answer that becomes "cannot read" and a new wrong answer are
 - **Few cases miss things.** The first 20 trials alone would have missed this error.
 - **Text only.** Documents must be plain UTF-8 text files, so convert PDFs first. It does not handle scanned images. Boxes work only if they appear in the text, such as `[X] Yes`.
 - **One fact at a time.** Each answer is one number or one short text, and it must match exactly. The tool does not judge a study's reasoning.
-- **Not tested widely.** It was run on Windows 10 with Python 3.9, 3.11 and 3.12. It has not been run on Mac or Linux, and the workflow file has not run on GitHub. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
+- **Not tested widely.** On 25 December 2026 the tests passed on GitHub's Windows, Mac and Linux machines, with Python 3.9 and 3.14 on each, and the trial example passed there on Linux. Before that, it was run by hand on Windows 10 with Python 3.9, 3.11 and 3.12. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
 
 To run the tests of the package, type `python -m unittest` in this folder. They need no download and took about half a minute.
 

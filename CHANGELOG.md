@@ -7,9 +7,11 @@ First working version.
 - `run`: run a Python function or any command on every case and report right, wrong or "cannot read."
 - `run --against` and `compare`: list every answer that moved since a saved run, mark each right answer that turned wrong, and fail an automated check.
 - `freeze` and `verify`: give a case file a fingerprint, and check the file, its documents and the words quoted from them.
-- A clinical trial example with 50 trials and two rule versions. An AI tool read its answers, and a second one from another company, working blind, gave the same answer on 49 of 50. No person has confirmed them.
+- A clinical trial example with 50 trials and two rule versions. An AI tool read its answers, and a second one from another company, working blind, gave the same answer on 49 of 50. One person, Khaled Alkurd, then made a quick check of all 50 on a page that showed none of the AI tool's answers. His first answers agreed on 45 of 50. He changed the other five after seeing the AI tool's answers, so 45 is the independent count.
+- A status for an answer that a person confirmed only after seeing another one, "confirmed by one person after seeing another answer". Reports count it on a line of its own. The five trial answers above carry it.
+- Every report prints the caution that "right" means only "equal to the answer in the case file", whatever the status.
 - A made-up example that needs no download.
-- Tests, and a workflow file for GitHub Actions that has not run on GitHub yet.
+- Tests, and a workflow file for GitHub Actions. All seven jobs passed on 25 December 2026: Windows, Mac and Linux with Python 3.9 and 3.14, and the trial example on Linux. That run came just before the record of who read the answers was added to the case file, the pages and the tests, and before the new status and the caution on every report.
 
 Corrected before release, after a separate AI session installed it from the README and tried to break it:
 

@@ -109,6 +109,30 @@ class CaseFile(Workspace):
         self.write(make_case(status=two, read_by=[person("A"), person("B")]))
         cases.load_cases(self.file)
 
+    def test_confirmed_after_seeing_another_answer_needs_a_person_and_is_counted_apart(self):
+        after = "confirmed by one person after seeing another answer"
+        self.refused(make_case(status=after), "names 0 different people")
+        self.write(make_case("c1", status="confirmed by one person", read_by=[person("A")]),
+                   make_case("c2", status=after, read_by=[person("A")]))
+        code, out, _ = run_cli("verify", self.file)
+        self.assertEqual(code, 0)
+        lines = out.splitlines()
+        self.assertIn("Answers in the case file: 1 of 2 confirmed by one person.", lines)
+        self.assertIn(f"Answers in the case file: 1 of 2 {after}.", lines)
+
+    def test_the_caution_is_printed_whatever_the_status(self):
+        caution = 'CAUTION: here "right" means only "equal to the answer in the case file".'
+        reader = self.folder / "reader.py"
+        reader.write_text("def read(text):\n    return 640\n", encoding="utf-8")
+        for n, status in enumerate(cases.PEOPLE_NEEDED):
+            saved = self.folder / f"run{n}.json"
+            self.write(make_case(status=status, read_by=[person("A"), person("B")]))
+            for command in (("verify", self.file), ("run", self.file, "--reader", f"{reader}:read", "--save", saved),
+                            ("compare", saved, saved, "--cases", self.file)):
+                code, out, err = run_cli(*command)
+                self.assertEqual(code, 0, err)
+                self.assertEqual(out.splitlines().count(caution), 1, (status, command[0]))
+
     def test_an_id_used_twice_is_refused(self):
         self.write(make_case("x"), make_case("x"))
         with self.assertRaisesRegex(RecordCheckError, "used twice"):

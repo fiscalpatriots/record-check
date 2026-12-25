@@ -91,7 +91,9 @@ class TrialExample(unittest.TestCase):
                                "--cases", TRIALS / "cases.json")
         self.assertEqual(code, 1)
         self.assertIn("trial-26  2393 -> 1267  RIGHT ANSWER TURNED WRONG", out)
-        self.assertIn("50 of 50 not confirmed by a person", out)
+        self.assertIn("Answers in the case file: 45 of 50 confirmed by one person.\n", out)
+        self.assertIn("Answers in the case file: 5 of 50 confirmed by one person after seeing another answer.\n", out)
+        self.assertNotIn("50 of 50", out)
 
     def test_the_unit_tests_show_no_difference(self):
         done = subprocess.run([sys.executable, str(TRIALS / "unit_tests_by_ai_rev1.py")], capture_output=True, text=True)
@@ -111,10 +113,37 @@ class TrialExample(unittest.TestCase):
         self.assertEqual(kinds["trial-26"], judge.STILL_WRONG)
         self.assertNotIn(judge.HARMFUL, kinds.values())
 
-    def test_no_answer_is_called_confirmed(self):
-        self.assertEqual({c["status"] for c in self.data["cases"]}, {cases.NOT_CONFIRMED})
-        self.assertFalse(any(r["person"] for c in self.data["cases"] for r in c["read_by"]))
-        self.assertIn("NO PERSON HAS CONFIRMED", self.data["about"])
+    def person_check(self):
+        with open(TRIALS / "pilot-record" / "person-check-rev1.csv", encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([r["trial"] for r in rows], [c["id"] for c in self.data["cases"]])
+        return rows, [int(r["his_first_answer"]) if r["his_first_answer"] else None for r in rows]
+
+    def test_one_person_checked_the_answers_and_first_differed_on_five(self):
+        self.assertEqual({r["who"] for c in self.data["cases"] for r in c["read_by"] if r["person"]}, {"Khaled Alkurd"})
+        rows, first = self.person_check()
+        differed = {c["id"]: a for c, a in zip(self.data["cases"], first) if a != c["answer"]}
+        self.assertEqual(differed, {"trial-06": 87, "trial-12": 24, "trial-31": None, "trial-38": 604, "trial-43": 68})
+        self.assertEqual([r["trial"] for r in rows if r["same"] == "no"], list(differed))
+        for case in self.data["cases"]:  # the case file must say so too, and only there
+            self.assertEqual(case["status"], cases.AFTER_SEEING if case["id"] in differed else "confirmed by one person")
+            how = [r["how"] for r in case["read_by"] if r["person"]]
+            self.assertEqual(len(how), 2 if case["id"] in differed else 1, case["id"])
+            if case["id"] in differed:
+                a = differed[case["id"]]
+                self.assertIn(f"first answer was different: {'the abstract does not say' if a is None else a}", how[0])
+                self.assertIn("not independent", how[1])
+        self.assertIn("45 is the independent count, not 50", self.data["about"])
+        unseen = [r["same"] for r in rows if r["trial_in_report_he_had_read"] == "no"]
+        self.assertEqual((unseen.count("yes"), len(unseen)), (39, 43))
+
+    def test_counts_against_his_first_answers(self):
+        first = dict(self.data, cases=[dict(c, answer=a) for c, a in zip(self.data["cases"], self.person_check()[1])])
+        self.assertEqual(judge.count(first, self.v1), {"right": 35, "wrong": 3, "cannot read": 12})
+        self.assertEqual(judge.count(first, self.v2), {"right": 36, "wrong": 3, "cannot read": 11})
+        kinds = {m["case"]["id"]: m["kind"] for m in judge.moves(first, self.v1, self.v2)}
+        self.assertEqual((kinds["trial-26"], kinds["trial-12"]), (judge.HARMFUL, judge.LOST))
+        self.assertEqual(judge.wrong_in_both(first, self.v1, self.v2), ["trial-43", "trial-44"])
 
     def test_only_short_quotes_are_shipped(self):
         quotes = [w for c in self.data["cases"] for w in c["supporting_words"]]

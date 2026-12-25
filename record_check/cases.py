@@ -11,7 +11,8 @@ FORMAT = "record-check cases 1"
 
 # Each status, and how many different people must be listed under read_by before a case may claim it.
 NOT_CONFIRMED = "not confirmed by a person"
-PEOPLE_NEEDED = {NOT_CONFIRMED: 0, "confirmed by one person": 1, "confirmed by two people": 2}
+AFTER_SEEING = "confirmed by one person after seeing another answer"  # reported apart: it is not independent
+PEOPLE_NEEDED = {NOT_CONFIRMED: 0, AFTER_SEEING: 1, "confirmed by one person": 1, "confirmed by two people": 2}
 
 
 class RecordCheckError(Exception):

@@ -34,7 +34,7 @@ Copy the status and the two readers only if they are true for your case. If one 
 | `answer` | yes | A number such as `1250`, without quotes, commas or a unit; a short text such as `"yes"`; or `null` if the document does not state it. |
 | `page` | no | The page that holds the answer. |
 | `supporting_words` | if there is an answer | A list of short quotes that hold the answer. `verify` checks that they are in the document. A quote may not begin or end inside a number: `40 patients` is not found in `640 patients`. |
-| `status` | yes | `"not confirmed by a person"`, `"confirmed by one person"` or `"confirmed by two people"`. |
+| `status` | yes | `"not confirmed by a person"`, `"confirmed by one person after seeing another answer"`, `"confirmed by one person"` or `"confirmed by two people"`. |
 | `read_by` | yes | One entry for each reading: `who`, `person` (`true` or `false`), `how`, and a `date` if you have it. A name or a short code is enough for `who`. |
 | `other_record` | no | `source` and `answer`: what another public record says. It is compared and never used as the right answer. |
 | `note` | no | Anything a later reader should know. |
@@ -42,6 +42,8 @@ Copy the status and the two readers only if they are true for your case. If one 
 At the top, `about` and `how_to_get_documents` are optional. If you cannot share the documents, say there how to fetch them.
 
 **The status must match the readings.** A case may say "confirmed by two people" only if `read_by` names two different people. An answer read by a program or an AI tool has `"person": false` and stays "not confirmed by a person."
+
+**If the person had seen another answer first,** such as an AI tool's, write "confirmed by one person after seeing another answer". Use it also when a person first answered differently and then changed. In that case add a second entry for that person under `read_by`, and give the first answer. Every report counts these cases on a line of their own, because they are not independent agreement.
 
 **How answers are compared.** Numbers must be equal; `2,393` and `2393` are the same. For text, capitals and extra spaces do not matter. If the answer is `null`, "cannot read" is the right response and any answer from the program is wrong. The report counts these cases in a line of their own.
 

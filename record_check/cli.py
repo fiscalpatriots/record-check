@@ -36,8 +36,7 @@ def print_answers_from(data):
     print(f"Cases: {one_line(data['name'])}, {some(total, 'case')}. Fingerprint: {mark}.")
     for status, n in Counter(c["status"] for c in data["cases"]).items():
         print(f"Answers in the case file: {n} of {total} {status}.")
-    if any(c["status"] == cases.NOT_CONFIRMED for c in data["cases"]):
-        print('CAUTION: here "right" means only "equal to the answer in the case file".')
+    print('CAUTION: here "right" means only "equal to the answer in the case file".')
     print()
 
 
