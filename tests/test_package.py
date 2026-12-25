@@ -333,8 +333,9 @@ class Readers(Workspace):
 
     def test_a_reader_cannot_change_where_the_run_is_saved(self):
         self.write(make_case())
-        saved = os.path.relpath(self.folder / "run.json")
-        code, _, _ = run_cli("run", self.file, "--save", saved, "--reader",
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.folder)  # A relative path cannot cross drives, and on GitHub the temporary folder is on another one
+        code, _, _ = run_cli("run", self.file, "--save", "run.json", "--reader",
                              self.reader("r", f"import os; os.chdir({str(self.folder / 'documents')!r}); return 640"))
         self.assertEqual(code, 0)
         self.assertTrue((self.folder / "run.json").is_file())
