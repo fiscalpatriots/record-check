@@ -187,7 +187,7 @@ Choose `wrong-only` if your team accepts a program that reads less, as long as i
 - **Few cases miss things.** The first 20 trials alone would have missed this error.
 - **Text only.** Documents must be plain UTF-8 text files, so convert PDFs first. It does not handle scanned images. Boxes work only if they appear in the text, such as `[X] Yes`.
 - **One fact at a time.** Each answer is one number or one short text, and it must match exactly. The tool does not judge a study's reasoning.
-- **Not tested widely.** On 25 December 2026 the tests passed on GitHub's Windows, Mac and Linux machines, with Python 3.9 and 3.14 on each, and the trial example passed there on Linux. That was version 0.1.0, before later changes; 0.2.0 has been run only on Windows 10 with Python 3.9. Before that, 0.1.0 was run by hand on Windows 10 with Python 3.9, 3.11 and 3.12. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
+- **Not tested widely.** On 25 December 2026 the tests of version 0.2.0 passed on GitHub's Windows, Mac and Linux machines, with Python 3.9 and 3.14 on each, and the trial example passed there on Linux. Two of the 136 tests need the downloaded abstracts and were skipped in that run; both passed on Windows 10 with Python 3.9. Earlier, 0.1.0 was run by hand on Windows 10 with Python 3.9, 3.11 and 3.12. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
 
 To run the tests of the package, type `python -m unittest` in this folder. They need no download and took about half a minute.
 

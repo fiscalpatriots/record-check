@@ -486,6 +486,8 @@ class WorkedExample(unittest.TestCase):
                                      "--against", again / "version-1.json", "--docs", TRIALS / "documents")
             self.assertEqual(code, 1, err)
             self.assertIn("CHECK FAILED: 5 moved answers need a person to read.", out)
+            flagged = [line.split()[0] for line in out.splitlines() if line.startswith("  trial-")]
+            self.assertEqual(flagged, ["trial-12", "trial-26", "trial-29", "trial-47", "trial-48"])
             code, out, err = run_cli("confirm", again / "cases.json", "trial-26", "--answer", "2393", "--words",
                                      "total of 2393 patients", "--who", "test", "--how", "replay of the answer on file",
                                      "--saw-another-answer", "--docs", TRIALS / "documents")

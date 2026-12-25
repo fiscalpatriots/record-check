@@ -50,3 +50,5 @@ jobs:
           code=0
           record-check run examples/clinical_trials/cases.json --reader examples/clinical_trials/enrol_rule_v2.py:read --against examples/clinical_trials/runs/version-1.json || code=$?
           test "$code" -eq 1
+      - name: With no answers on file, the rewrite must flag the same five trials
+        run: python -m unittest -v tests.test_on_demand.WorkedExample.test_the_same_five_are_flagged_when_the_rewrite_runs_on_the_abstracts
