@@ -1,0 +1,49 @@
+{
+  "format": "record-check run 1",
+  "made_with": "record-check 0.1.0",
+  "reader": "examples/made_up/reader_before.py:read",
+  "cases": "made-up example",
+  "cases_fingerprint": "92b51032ed380684b6165a41be17ef8ba2642ca600f7b71d9048a069614b41a5",
+  "results": [
+    {
+      "id": "made-up-a",
+      "answer": 640,
+      "reason": "",
+      "words": "",
+      "expected": 640,
+      "result": "right"
+    },
+    {
+      "id": "made-up-b",
+      "answer": 75,
+      "reason": "",
+      "words": "",
+      "expected": 75,
+      "result": "right"
+    },
+    {
+      "id": "made-up-c",
+      "answer": null,
+      "reason": "",
+      "words": "",
+      "expected": 42,
+      "result": "cannot read"
+    },
+    {
+      "id": "made-up-d",
+      "answer": null,
+      "reason": "",
+      "words": "",
+      "expected": null,
+      "result": "cannot read"
+    },
+    {
+      "id": "made-up-e",
+      "answer": "no",
+      "reason": "",
+      "words": "",
+      "expected": "no",
+      "result": "right"
+    }
+  ]
+}

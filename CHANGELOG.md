@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.1.0, 25 December 2026
+
+First working version.
+
+- `run`: run a Python function or any command on every case and report right, wrong or "cannot read."
+- `run --against` and `compare`: list every answer that moved since a saved run, mark each right answer that turned wrong, and fail an automated check.
+- `freeze` and `verify`: give a case file a fingerprint, and check the file, its documents and the words quoted from them.
+- A clinical trial example with 50 trials and two rule versions. An AI tool read its answers, and a second one from another company, working blind, gave the same answer on 49 of 50. No person has confirmed them.
+- A made-up example that needs no download.
+- Tests, and a workflow file for GitHub Actions that has not run on GitHub yet.
+
+Corrected before release, after a separate AI session installed it from the README and tried to break it:
+
+- A Python function under test now runs in a process of its own with a time limit. Before, one that hung was never stopped, and one that ended its program with code 0 looked like a passed check.
+- An answer given where the document states none now fails the check. The last line now says when answers got worse without failing the check, and such a run no longer replaces the saved run.
+- `compare` fails when the later run leaves out a case.
+- `--save` refuses to write over a file that is not a saved run, such as the case file.
+- Case files with a field written twice, documents that are empty or in another encoding, commands that print nothing or text in another encoding, and quotes that begin or end inside a number are refused.
+- Commands are found as the terminal finds them on Windows, and a command that takes too long is stopped with everything it started.
+- The download script fetches again a file that was cut short.
+
+AI tools wrote this version. No software professional has reviewed it.

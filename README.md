@@ -1,0 +1,140 @@
+# Record Check
+
+Record Check tests programs that read a stated fact out of many documents, such as how many people a study enrolled. You give it documents, questions and answers that people have read. It runs your program on every case, reports each answer as right, wrong or "cannot read," and fails the check when a right answer turns wrong.
+
+**Status: version 0.1.0, a first working version.** AI tools wrote the code, the tests and these pages. A separate AI session, new to the project, then followed this page, tried to break the package and corrected what it found. No software professional has reviewed any of it. The 50 answers in the clinical trial example were read by an AI tool, and **no person has confirmed them**.
+
+## A first result in five minutes
+
+You need Python 3.9 or newer. Nothing else is installed with it. Open a terminal in this folder.
+
+**1. Install.** On Windows, use the Command Prompt. If your window is PowerShell, type `cmd` first, because PowerShell often refuses to turn an environment on. On Mac or Linux, this first command may need `python3` in place of `python`.
+
+```
+python -m venv .venv
+```
+
+Then turn the environment on. On Windows, type `.venv\Scripts\activate`. On Mac or Linux, type `source .venv/bin/activate`. The line you type on now begins with `(.venv)`. If it does not, stop here, because the next command would install into your main copy of Python. Then:
+
+```
+pip install .
+```
+
+**2. See a rewrite lose a right answer.** An AI tool wrote a rule that reads enrollment from trial abstracts, then rewrote it. This compares their saved answers on 50 real trials. It needs no download.
+
+```
+record-check compare examples/clinical_trials/runs/version-1.json examples/clinical_trials/runs/version-2.json --cases examples/clinical_trials/cases.json
+```
+
+Part of what it prints:
+
+```
+Answers in the case file: 50 of 50 not confirmed by a person.
+
+Compared with the answers in the case file      before       now
+  right                                             32        34
+  wrong                                              6         5
+  cannot read                                       12        11
+
+5 answers moved.
+  trial-26  2393 -> 1267  RIGHT ANSWER TURNED WRONG
+      note: 2393 patients randomised; 1267 is the number of men
+
+CHECK FAILED: 1 right answer turned wrong. A person should look before this change goes in.
+```
+
+**3. See that the unit tests did not notice.** The same AI tool wrote 14 unit tests for both versions.
+
+```
+python examples/clinical_trials/unit_tests_by_ai_rev1.py
+```
+
+Both versions pass 13 of 14 and fail the same one. The total score also went up, from 32 to 34. Only the documents show the lost answer.
+
+**4. Run a reader yourself.** This uses five made-up texts, so it needs no download. The second command fails on purpose.
+
+```
+record-check run examples/made_up/cases.json --reader examples/made_up/reader_before.py:read
+record-check run examples/made_up/cases.json --reader examples/made_up/reader_after.py:read --against examples/made_up/runs/before.json
+```
+
+**5. Run the trial rules on the real abstracts, when you have time.** The download took one to three minutes on 25 December 2026; the public service can be faster or slower. The second command fails on purpose.
+
+```
+python examples/clinical_trials/download.py
+record-check run examples/clinical_trials/cases.json --reader examples/clinical_trials/enrol_rule_v2.py:read --against examples/clinical_trials/runs/version-1.json
+```
+
+[examples/clinical_trials](examples/clinical_trials/README.md) explains the pilot and where each number comes from.
+
+## Test your own program
+
+**Choose where to work.** Keep the environment on and go to the folder of your own project. If your program has an environment of its own, turn that one on instead, and install Record Check there with `pip install` and the path of this folder.
+
+**Write a case file.** Each case names a document, a question, the answer, the page and words that support it, and who read it and how. [CASE-FILE.md](CASE-FILE.md) has a short example to copy, and says how to write numbers, dates and units. Put the documents, as plain text files, in a folder called `documents` beside it.
+
+**Connect your program.** It can be fixed rules or a call to an AI model. Use either form:
+
+- A Python function: `--reader my_reader.py:read`. It receives the text and returns a number, a text such as "yes", or `None` for "cannot read." If it has an argument called `question`, it receives that too. It may also return `(answer, reason, quoted words)`. [reader_before.py](examples/made_up/reader_before.py) is a short one to copy.
+- Any command: `--command "node my_reader.js"`. The document arrives on standard input as UTF-8 text, and the question in the environment variable `RECORD_CHECK_QUESTION`. The command prints the answer, or `cannot read`, and nothing else, also as UTF-8. It is started directly, so for a chain of programs write `sh -c "..."`, or `cmd /c "..."` on Windows. Do not put a password or key in the command, because a saved run keeps it.
+
+Record Check never passes the answer to your program. If your program crashes, ends early, or takes more than 120 seconds on a document, the check stops with exit code 2. None of these is counted as "cannot read." To change the limit, add `--timeout` and a number of seconds.
+
+**Freeze the cases, then save a first run.** `verify` looks for each quote in its document. `freeze` writes a fingerprint of the case file and of every document into the case file, so that a later change shows.
+
+```
+record-check verify cases.json
+record-check freeze cases.json
+record-check run cases.json --reader my_reader.py:read --save saved-run.json
+```
+
+**Add the check to your project.** Commit the case file and the saved run. Your automated checks must install Record Check and have the documents. If you may not publish the documents, let the checks fetch them first. Then they need one line:
+
+```
+record-check run cases.json --reader my_reader.py:read --against saved-run.json
+```
+
+[.github/workflows/checks.yml](.github/workflows/checks.yml) shows this for GitHub Actions. To accept a change after a person has looked, save a new run without `--against`. With `--against`, a run in which any answer got worse does not replace the run it was compared with.
+
+## What stops a change
+
+| Exit code | Meaning |
+|---|---|
+| 0 | The check passed. Without a `documents` folder, `verify` looks only at the case file, and says so. |
+| 1 | The check failed. A right answer turned wrong, the program now gives an answer where the document states none, or an answer in the case file was changed or taken out since the saved run. `compare` also fails when the later run leaves out a case. `verify` fails when a document has changed or does not hold the words quoted from it. |
+| 2 | The check could not be run, for example because a document is missing, the program crashed, or the case file no longer matches its fingerprint. |
+
+By default, a right answer that becomes "cannot read" and a new wrong answer are listed but do not fail the check. With `--fail-on worse` they do. With `--fail-on any`, every answer that moved fails it.
+
+`--fail-on any` is a plain comparison of saved outputs, which needs no confirmed answers and would have caught this rewrite too. The answers add two things: they show which of the five moves did harm, and they show the four trials that both versions got wrong.
+
+## Limits
+
+- **The evidence is one small pilot.** It has 50 trials, one rewrite and one harmful change. It does not show that this check finds more than a plain comparison, or that confirming answers pays for itself.
+- **The example answers are not confirmed.** The AI tool that read them also wrote both rules, and it had seen the registry numbers. Do not use them as a standard for other work.
+- **"Right" means equal to the case file.** If the case file is wrong, so is the report. Every report says how many answers no person has confirmed.
+- **The tool cannot tell whether a person really read a document.** It only refuses "confirmed by two people" unless the case names two different people.
+- **It does not hide the answers.** They are in the case file, so a program that opens that file can copy them.
+- **It runs your program as it is.** Nothing holds that program back, so do not run a reader that you do not trust.
+- **A fingerprint shows that something changed. It is not a signature.** Someone who edits an answer can freeze the file again. The saved run still shows the old answer, unless that is replaced too, so review changes to both files.
+- **Few cases miss things.** The first 20 trials alone would have missed this error.
+- **Text only.** Documents must be plain UTF-8 text files, so convert PDFs first. It does not handle scanned images. Boxes work only if they appear in the text, such as `[X] Yes`.
+- **One fact at a time.** Each answer is one number or one short text, and it must match exactly. The tool does not judge a study's reasoning.
+- **Not tested widely.** It was run on Windows 10 with Python 3.9, 3.11 and 3.12. It has not been run on Mac or Linux, and the workflow file has not run on GitHub. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
+
+To run the tests of the package, type `python -m unittest` in this folder. They need no download and took about half a minute.
+
+## Not in this version
+
+- Answers confirmed by two people. There are none yet.
+- An example from a second field. The planned one is audit reports.
+- A tool for drawing cases, for two people to read them separately, or for settling their differences.
+- Counts of false warnings by number of cases, and any test with AI models.
+- A copy on the Python Package Index. Install it from this folder.
+
+## License
+
+The code and case files are under the [MIT license](LICENSE), copyright 2026 Khaled Alkurd, except for what comes from others:
+
+- The abstracts belong to their publishers and are not here. The case file holds article numbers, answers and quotes of at most 12 words.
+- The trial numbers and registry counts come from [ClinicalTrials.gov](https://clinicaltrials.gov), as they stood on 24 December 2026. They are unchanged, and no rights are claimed in them.

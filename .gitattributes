@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# These files are kept byte for byte as they were on 24 December 2026, with their original line endings.
+examples/clinical_trials/enrol_rule_v1.py -text
+examples/clinical_trials/enrol_rule_v2.py -text
+examples/clinical_trials/unit_tests_by_ai_rev1.py -text
+examples/clinical_trials/pilot-record/* -text

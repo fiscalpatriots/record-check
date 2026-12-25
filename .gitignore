@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# Abstracts belong to their publishers. download.py fetches them; do not commit them.
+examples/clinical_trials/documents/

@@ -1,0 +1,1416 @@
+{
+  "format": "record-check cases 1",
+  "name": "clinical trial enrollment, pilot of December 2026",
+  "about": "Fifty randomized trials, in the order they were drawn. NO PERSON HAS CONFIRMED ANY OF THESE ANSWERS. An AI tool read them on 24 December 2026 and picked the supporting words on 25 December 2026. The same AI tool wrote the two rules under test. A null answer means the abstract states no total. The other_record is the number in the public trial registry, taken on 24 December 2026.",
+  "how_to_get_documents": "python examples/clinical_trials/download.py",
+  "fingerprint": "a0bf84979a50a81d96c018d4a1b9aeeb4af618711753467caf63bf97e6a7e37c",
+  "cases": [
+    {
+      "id": "trial-01",
+      "document": {
+        "id": "PMID:34878990",
+        "url": "https://europepmc.org/article/MED/34878990",
+        "file": "34878990.txt",
+        "sha256": "25c98562205e190074499d4d8552b8508e009803fd193a423f57a73b71ee650a"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 83,
+      "page": null,
+      "supporting_words": [
+        "83 participants were enrolled"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03149510, actual enrollment",
+        "answer": 83
+      }
+    },
+    {
+      "id": "trial-02",
+      "document": {
+        "id": "PMID:41634798",
+        "url": "https://europepmc.org/article/MED/41634798",
+        "file": "41634798.txt",
+        "sha256": "42dbb126e336a009157a05889325b44d6ab9b0bb2975e4d8829ec7a41432592c"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": null,
+      "page": null,
+      "supporting_words": [],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT06763185, actual enrollment",
+        "answer": 54
+      }
+    },
+    {
+      "id": "trial-03",
+      "document": {
+        "id": "PMID:35224682",
+        "url": "https://europepmc.org/article/MED/35224682",
+        "file": "35224682.txt",
+        "sha256": "2746cb504cedf4c7e0b5a620f929541cf52d4ce18ac653eea95436711f3fc1c6"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 30,
+      "page": null,
+      "supporting_words": [
+        "30 spastic bilateral children"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03580174, actual enrollment",
+        "answer": 24
+      }
+    },
+    {
+      "id": "trial-04",
+      "document": {
+        "id": "PMID:35578194",
+        "url": "https://europepmc.org/article/MED/35578194",
+        "file": "35578194.txt",
+        "sha256": "738a57c8b1de3fb65ecca7d602124874fb70e9b807bd34f46ec5d8e6d347f1e2"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 59,
+      "page": null,
+      "supporting_words": [
+        "Fifty nine patients with CDD were randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT02450617, actual enrollment",
+        "answer": 158
+      }
+    },
+    {
+      "id": "trial-05",
+      "document": {
+        "id": "PMID:40824225",
+        "url": "https://europepmc.org/article/MED/40824225",
+        "file": "40824225.txt",
+        "sha256": "f4952917d37218d1e9f9bbf53804908efa7b4ea3f2d5fa33a778f1b72a09f25d"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 10,
+      "page": null,
+      "supporting_words": [
+        "Ten participants"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04279548, actual enrollment",
+        "answer": 10
+      }
+    },
+    {
+      "id": "trial-06",
+      "document": {
+        "id": "PMID:34420924",
+        "url": "https://europepmc.org/article/MED/34420924",
+        "file": "34420924.txt",
+        "sha256": "6065084c12c64c092c2379ad7256161d02cb351bc844ee0e80e36955bf365bd1"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 173,
+      "page": null,
+      "supporting_words": [
+        "87 patients were included in the smartphone app group",
+        "86 in the control group"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03677050, actual enrollment",
+        "answer": 180
+      },
+      "note": "87 in one arm and 86 in the other; the two are added here"
+    },
+    {
+      "id": "trial-07",
+      "document": {
+        "id": "PMID:39841468",
+        "url": "https://europepmc.org/article/MED/39841468",
+        "file": "39841468.txt",
+        "sha256": "12431fdeebc06005a756f2bfae845ed48bcfd29362bd14a28a4de09471506e75"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 233,
+      "page": null,
+      "supporting_words": [
+        "233 total patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT01714596, actual enrollment",
+        "answer": 233
+      }
+    },
+    {
+      "id": "trial-08",
+      "document": {
+        "id": "PMID:38019356",
+        "url": "https://europepmc.org/article/MED/38019356",
+        "file": "38019356.txt",
+        "sha256": "c43907974d36011a64ff439514b3ec87ab64c19502fcc2b85968c0eeafa1ce20"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 20,
+      "page": null,
+      "supporting_words": [
+        "Twenty healthy male CCK-4-sensitive volunteers"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03904576, actual enrollment",
+        "answer": 20
+      }
+    },
+    {
+      "id": "trial-09",
+      "document": {
+        "id": "PMID:35139082",
+        "url": "https://europepmc.org/article/MED/35139082",
+        "file": "35139082.txt",
+        "sha256": "a883f9fd342183809df3956d24fbd5f9480459f5b8afa34b41720865b554c719"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 48125,
+      "page": null,
+      "supporting_words": [
+        "n = 7,398",
+        "n = 40,727"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03748160, actual enrollment",
+        "answer": 48125
+      },
+      "note": "two regions, 7398 and 40727, added here"
+    },
+    {
+      "id": "trial-10",
+      "document": {
+        "id": "PMID:32686217",
+        "url": "https://europepmc.org/article/MED/32686217",
+        "file": "32686217.txt",
+        "sha256": "6b4ce91110175cd29aed7cacaf0adbb2ee971de76ab510a7847c3ac5382e8028"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": null,
+      "page": null,
+      "supporting_words": [],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03783819, actual enrollment",
+        "answer": 28
+      }
+    },
+    {
+      "id": "trial-11",
+      "document": {
+        "id": "PMID:33983512",
+        "url": "https://europepmc.org/article/MED/33983512",
+        "file": "33983512.txt",
+        "sha256": "b1f0ed15f4cf4561f624865001e0fda1031ddfc4bb4cf83001dce7b1a70733a2"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 100,
+      "page": null,
+      "supporting_words": [
+        "included 100 primiparas"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03430362, actual enrollment",
+        "answer": 100
+      }
+    },
+    {
+      "id": "trial-12",
+      "document": {
+        "id": "PMID:32801649",
+        "url": "https://europepmc.org/article/MED/32801649",
+        "file": "32801649.txt",
+        "sha256": "8b8f7b049f718d46e228081d5e2dccc3f56f9aecda7dcbb22ac7332b22520aef"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": null,
+      "page": null,
+      "supporting_words": [
+        "24 subjects/condition"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03646526, actual enrollment",
+        "answer": 60
+      },
+      "note": "prints 24 for each of two conditions, no total"
+    },
+    {
+      "id": "trial-13",
+      "document": {
+        "id": "PMID:34924251",
+        "url": "https://europepmc.org/article/MED/34924251",
+        "file": "34924251.txt",
+        "sha256": "33315e08d576e1d8ceb455d9adc4677e27b6ad2df96730838928e5045e5f0ed4"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 30,
+      "page": null,
+      "supporting_words": [
+        "included 30 middle-aged"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04925726, actual enrollment",
+        "answer": 30
+      }
+    },
+    {
+      "id": "trial-14",
+      "document": {
+        "id": "PMID:34431493",
+        "url": "https://europepmc.org/article/MED/34431493",
+        "file": "34431493.txt",
+        "sha256": "660b02b1a8571099ef0390c42c3cfbe044bfe2bea75f0ee6780d49d4f1fda2eb"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 64,
+      "page": null,
+      "supporting_words": [
+        "64 randomized study participants"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03466203, actual enrollment",
+        "answer": 61
+      }
+    },
+    {
+      "id": "trial-15",
+      "document": {
+        "id": "PMID:32820324",
+        "url": "https://europepmc.org/article/MED/32820324",
+        "file": "32820324.txt",
+        "sha256": "d3a81d0b2ca45a1cd4a482c15d42e4717c072685ec6623fb05029135e18c3977"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 200,
+      "page": null,
+      "supporting_words": [
+        "Two hundred patients were prospectively randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03246594, actual enrollment",
+        "answer": 200
+      }
+    },
+    {
+      "id": "trial-16",
+      "document": {
+        "id": "PMID:31738927",
+        "url": "https://europepmc.org/article/MED/31738927",
+        "file": "31738927.txt",
+        "sha256": "5ee94f2350a561e60640b9419748bf9bea8a091d328c8c42004a0a2a93ef1010"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 19,
+      "page": null,
+      "supporting_words": [
+        "enrolled 19 patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03267212, actual enrollment",
+        "answer": 15
+      }
+    },
+    {
+      "id": "trial-17",
+      "document": {
+        "id": "PMID:37140175",
+        "url": "https://europepmc.org/article/MED/37140175",
+        "file": "37140175.txt",
+        "sha256": "c6cf68eb249c44a796c8c890279b5f5d0160778b6a9987bbf72a1e07f0e19fd0"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 154,
+      "page": null,
+      "supporting_words": [
+        "154 women randomised"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03082664, actual enrollment",
+        "answer": 154
+      }
+    },
+    {
+      "id": "trial-18",
+      "document": {
+        "id": "PMID:33106280",
+        "url": "https://europepmc.org/article/MED/33106280",
+        "file": "33106280.txt",
+        "sha256": "c61aea8c9de9df513ab925d9278e07bc0ba6168ce31df0e861e4ba72b444f86f"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 50,
+      "page": null,
+      "supporting_words": [
+        "Fifty patients were included"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03571490, actual enrollment",
+        "answer": 50
+      }
+    },
+    {
+      "id": "trial-19",
+      "document": {
+        "id": "PMID:35165274",
+        "url": "https://europepmc.org/article/MED/35165274",
+        "file": "35165274.txt",
+        "sha256": "93ad8cadc348bcadc17c67ef22c438f03f7f2364bf0c1a01909dca52e10d415f"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": null,
+      "page": null,
+      "supporting_words": [],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03116152, actual enrollment",
+        "answer": 190
+      }
+    },
+    {
+      "id": "trial-20",
+      "document": {
+        "id": "PMID:39379885",
+        "url": "https://europepmc.org/article/MED/39379885",
+        "file": "39379885.txt",
+        "sha256": "09452db586d9009bb95c7951148aed14ff4e18992dc4ca504da76afbe682ef02"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 158,
+      "page": null,
+      "supporting_words": [
+        "158 subjects were randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03995355, actual enrollment",
+        "answer": 161
+      }
+    },
+    {
+      "id": "trial-21",
+      "document": {
+        "id": "PMID:31529097",
+        "url": "https://europepmc.org/article/MED/31529097",
+        "file": "31529097.txt",
+        "sha256": "abb4d56102662d8d01f4afc61fff8abb9f641d974b23f71e523167c7a5856128"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 18,
+      "page": null,
+      "supporting_words": [
+        "Eighteen women with PCOS participated"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT02122380, actual enrollment",
+        "answer": 23
+      }
+    },
+    {
+      "id": "trial-22",
+      "document": {
+        "id": "PMID:32286232",
+        "url": "https://europepmc.org/article/MED/32286232",
+        "file": "32286232.txt",
+        "sha256": "f42ec25e8f602273ade4924f1255b07a9387665aa2f9ab7eae3672c12c491ccd"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 105,
+      "page": null,
+      "supporting_words": [
+        "recruited 105 adults"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03396302, actual enrollment",
+        "answer": 105
+      }
+    },
+    {
+      "id": "trial-23",
+      "document": {
+        "id": "PMID:34099322",
+        "url": "https://europepmc.org/article/MED/34099322",
+        "file": "34099322.txt",
+        "sha256": "6494988ec93dfa925cbc7bb53599e4db4087b13579084d94001439a2455e5b68"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 71,
+      "page": null,
+      "supporting_words": [
+        "Seventy-one patients were enrolled"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03005106, actual enrollment",
+        "answer": 71
+      }
+    },
+    {
+      "id": "trial-24",
+      "document": {
+        "id": "PMID:33125674",
+        "url": "https://europepmc.org/article/MED/33125674",
+        "file": "33125674.txt",
+        "sha256": "0cf53944b41bc6e6f19a8c92a9800f3df811e20c606c750bd4528652e683b584"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 24,
+      "page": null,
+      "supporting_words": [
+        "24 patients were randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03414892, actual enrollment",
+        "answer": 24
+      }
+    },
+    {
+      "id": "trial-25",
+      "document": {
+        "id": "PMID:35460726",
+        "url": "https://europepmc.org/article/MED/35460726",
+        "file": "35460726.txt",
+        "sha256": "afd2dd35bab91bdfd71a711ef4bccb86c33d664ec60a1128c60121a886e8139c"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 73,
+      "page": null,
+      "supporting_words": [
+        "73 patients enrolled"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03576066, actual enrollment",
+        "answer": 73
+      }
+    },
+    {
+      "id": "trial-26",
+      "document": {
+        "id": "PMID:35333363",
+        "url": "https://europepmc.org/article/MED/35333363",
+        "file": "35333363.txt",
+        "sha256": "7d4ba00e09c92eba748d7365b1d4d68ab828cfef8a8d1cf63177d6f363c14c5d"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 2393,
+      "page": null,
+      "supporting_words": [
+        "total of 2393 patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT02176278, actual enrollment",
+        "answer": 2400
+      },
+      "note": "2393 patients randomised; 1267 is the number of men"
+    },
+    {
+      "id": "trial-27",
+      "document": {
+        "id": "PMID:35366806",
+        "url": "https://europepmc.org/article/MED/35366806",
+        "file": "35366806.txt",
+        "sha256": "1df5a2bd2fd732fdde633828cd46e19d04bbfd71aae82b98c346a412f7e7a239"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 46,
+      "page": null,
+      "supporting_words": [
+        "46 patients undergoing PDT were randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03952247, actual enrollment",
+        "answer": 46
+      }
+    },
+    {
+      "id": "trial-28",
+      "document": {
+        "id": "PMID:38366225",
+        "url": "https://europepmc.org/article/MED/38366225",
+        "file": "38366225.txt",
+        "sha256": "3331944d7493195fe5d8bc0b6df1b0bb1da587c6341791157814b90e329ccabc"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 14,
+      "page": null,
+      "supporting_words": [
+        "14 young healthy volunteers"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03659864, actual enrollment",
+        "answer": 26
+      }
+    },
+    {
+      "id": "trial-29",
+      "document": {
+        "id": "PMID:37370135",
+        "url": "https://europepmc.org/article/MED/37370135",
+        "file": "37370135.txt",
+        "sha256": "b9a438bac20ce53eb59c1912ba3bff9f68125f23ffb9eda26c984a8e81713247"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 340,
+      "page": null,
+      "supporting_words": [
+        "340 participants"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03356106, actual enrollment",
+        "answer": 340
+      }
+    },
+    {
+      "id": "trial-30",
+      "document": {
+        "id": "PMID:34752255",
+        "url": "https://europepmc.org/article/MED/34752255",
+        "file": "34752255.txt",
+        "sha256": "fb0d37a1f35d2ce436e1ba6be71562b3ce7f393722ab7c7ea76d44017cff4ff1"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 80,
+      "page": null,
+      "supporting_words": [
+        "Eighty adolescents"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT02699931, actual enrollment",
+        "answer": 80
+      }
+    },
+    {
+      "id": "trial-31",
+      "document": {
+        "id": "PMID:35034664",
+        "url": "https://europepmc.org/article/MED/35034664",
+        "file": "35034664.txt",
+        "sha256": "36eefcf4d55c8ec399c155de5a9fdb8426c82d001277de42f7fa55d9c9b6220e"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 24,
+      "page": null,
+      "supporting_words": [
+        "Twenty-four chronic stroke survivors"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03624153, actual enrollment",
+        "answer": 31
+      }
+    },
+    {
+      "id": "trial-32",
+      "document": {
+        "id": "PMID:34903440",
+        "url": "https://europepmc.org/article/MED/34903440",
+        "file": "34903440.txt",
+        "sha256": "004e0eb41b707f1386acc9a5adb801ddd902cd570039d9ac3f8ae28cfb794a12"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 63,
+      "page": null,
+      "supporting_words": [
+        "63 patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04731428, actual enrollment",
+        "answer": 63
+      }
+    },
+    {
+      "id": "trial-33",
+      "document": {
+        "id": "PMID:36603963",
+        "url": "https://europepmc.org/article/MED/36603963",
+        "file": "36603963.txt",
+        "sha256": "79333e11e423c21a861d1d1ec05bc847f5280cd62d6b5f5ecd96d8a429a8a48c"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 28,
+      "page": null,
+      "supporting_words": [
+        "Twenty-eight women"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04218630, actual enrollment",
+        "answer": 39
+      }
+    },
+    {
+      "id": "trial-34",
+      "document": {
+        "id": "PMID:31838780",
+        "url": "https://europepmc.org/article/MED/31838780",
+        "file": "31838780.txt",
+        "sha256": "566748ea8a341535444075b466ac6b39b3b900418cc06f0271a0c4826d14e79e"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 50,
+      "page": null,
+      "supporting_words": [
+        "Fifty patients with chronic pruritus were included"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03701971, actual enrollment",
+        "answer": 50
+      }
+    },
+    {
+      "id": "trial-35",
+      "document": {
+        "id": "PMID:33105245",
+        "url": "https://europepmc.org/article/MED/33105245",
+        "file": "33105245.txt",
+        "sha256": "d5130a7422274d6b1e9416d567157855e31bb273f6de435af78253b75d71ddb1"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 146,
+      "page": null,
+      "supporting_words": [
+        "One hundred and forty-six patients were randomly allocated"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT02767882, actual enrollment",
+        "answer": 138
+      }
+    },
+    {
+      "id": "trial-36",
+      "document": {
+        "id": "PMID:33154284",
+        "url": "https://europepmc.org/article/MED/33154284",
+        "file": "33154284.txt",
+        "sha256": "cdd217bbb55a89f240410ff4e97fa481922e29229ef56eb91dc9c796bb6070ee"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 78,
+      "page": null,
+      "supporting_words": [
+        "78 pregnant women"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04435210, actual enrollment",
+        "answer": 69
+      }
+    },
+    {
+      "id": "trial-37",
+      "document": {
+        "id": "PMID:32929634",
+        "url": "https://europepmc.org/article/MED/32929634",
+        "file": "32929634.txt",
+        "sha256": "1f12806f62aa246d54ef812f341f93b05e87972aaa61ff01e56531bb56fed7e7"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 87,
+      "page": null,
+      "supporting_words": [
+        "87 participants were randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03410862, actual enrollment",
+        "answer": 87
+      }
+    },
+    {
+      "id": "trial-38",
+      "document": {
+        "id": "PMID:32101272",
+        "url": "https://europepmc.org/article/MED/32101272",
+        "file": "32101272.txt",
+        "sha256": "dd55603e180aa391b39ee731256d6fa8cb5faec681326f519020c2d48482ccdb"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 72,
+      "page": null,
+      "supporting_words": [
+        "72 were randomized"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03212196, actual enrollment",
+        "answer": 72
+      },
+      "note": "604 is the number screened; 72 were randomised"
+    },
+    {
+      "id": "trial-39",
+      "document": {
+        "id": "PMID:32853704",
+        "url": "https://europepmc.org/article/MED/32853704",
+        "file": "32853704.txt",
+        "sha256": "c7964b5f04ddbcd5b482a37b65769608b7b9919219239380e87b5f6255e84096"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 87,
+      "page": null,
+      "supporting_words": [
+        "total of 87 children"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT02272192, actual enrollment",
+        "answer": 87
+      }
+    },
+    {
+      "id": "trial-40",
+      "document": {
+        "id": "PMID:33762662",
+        "url": "https://europepmc.org/article/MED/33762662",
+        "file": "33762662.txt",
+        "sha256": "70ebbb0c8ef9c0118bc6e465a649a6179c1acfdba3e8729235dfc875369d1b81"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 308,
+      "page": null,
+      "supporting_words": [
+        "total of 308 patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03077802, actual enrollment",
+        "answer": 308
+      }
+    },
+    {
+      "id": "trial-41",
+      "document": {
+        "id": "PMID:33036554",
+        "url": "https://europepmc.org/article/MED/33036554",
+        "file": "33036554.txt",
+        "sha256": "b2afc3affbd29111fae170bd14e8adb27e2262946b08e6947cd7ebdfdc87eb42"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 62,
+      "page": null,
+      "supporting_words": [
+        "Sixty-two adult patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03942133, actual enrollment",
+        "answer": 62
+      }
+    },
+    {
+      "id": "trial-42",
+      "document": {
+        "id": "PMID:42754169",
+        "url": "https://europepmc.org/article/MED/42754169",
+        "file": "42754169.txt",
+        "sha256": "f82ea0f6f81b5f77925bd89b55c0334ba92b18aec63e70bdaa6e33aea1cf1dea"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 63,
+      "page": null,
+      "supporting_words": [
+        "randomly assigned 63 healthy young adults"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04324749, actual enrollment",
+        "answer": 90
+      }
+    },
+    {
+      "id": "trial-43",
+      "document": {
+        "id": "PMID:34698750",
+        "url": "https://europepmc.org/article/MED/34698750",
+        "file": "34698750.txt",
+        "sha256": "d875287ce10290da001c14cb69401f3584a2abba166c66535e207c52b3b14360"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": null,
+      "page": null,
+      "supporting_words": [
+        "Thirty-four adults completed trial I"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03409497, actual enrollment",
+        "answer": 40
+      },
+      "note": "34 completed each of two parts; number enrolled not stated"
+    },
+    {
+      "id": "trial-44",
+      "document": {
+        "id": "PMID:35904987",
+        "url": "https://europepmc.org/article/MED/35904987",
+        "file": "35904987.txt",
+        "sha256": "4150e698303a333a0b32dc0375bc669f476cea21af015a0e7b3f65647925dbd5"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 1053,
+      "page": null,
+      "supporting_words": [
+        "48 young adults",
+        "1005 older adults"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03814590, actual enrollment",
+        "answer": 1053
+      },
+      "note": "48 younger and 1005 older adults enrolled, added here"
+    },
+    {
+      "id": "trial-45",
+      "document": {
+        "id": "PMID:34041634",
+        "url": "https://europepmc.org/article/MED/34041634",
+        "file": "34041634.txt",
+        "sha256": "675775a91f572c0a7373e23c0632d76949e9b7dbb3aeb7e466d8080e66f56d8d"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 38,
+      "page": null,
+      "supporting_words": [
+        "38 patients with cervical myelopathy"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03087513, actual enrollment",
+        "answer": 40
+      }
+    },
+    {
+      "id": "trial-46",
+      "document": {
+        "id": "PMID:34398800",
+        "url": "https://europepmc.org/article/MED/34398800",
+        "file": "34398800.txt",
+        "sha256": "a201e8a05a91b2330f06d027d1edff379ac4f8c1a4948b453862015f0e8ceb2e"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 39,
+      "page": null,
+      "supporting_words": [
+        "n=19",
+        "n=20"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT04947228, actual enrollment",
+        "answer": 40
+      },
+      "note": "arm sizes 19 and 20, added here"
+    },
+    {
+      "id": "trial-47",
+      "document": {
+        "id": "PMID:38729196",
+        "url": "https://europepmc.org/article/MED/38729196",
+        "file": "38729196.txt",
+        "sha256": "f24dea8f78998bd51773d4fb317925419b3da2f60d09d21be3e496b789f74e3b"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 145,
+      "page": null,
+      "supporting_words": [
+        "145 volunteers were enrolled"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03883113, actual enrollment",
+        "answer": 145
+      },
+      "note": "145 enrolled; 47 is one arm at a later stage"
+    },
+    {
+      "id": "trial-48",
+      "document": {
+        "id": "PMID:33074950",
+        "url": "https://europepmc.org/article/MED/33074950",
+        "file": "33074950.txt",
+        "sha256": "ce15f43387e7ac3e4f15810066a7ea2cd914cb1f81257d3fa9763cfad4cdc308"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 262,
+      "page": null,
+      "supporting_words": [
+        "262 patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03845933, actual enrollment",
+        "answer": 262
+      }
+    },
+    {
+      "id": "trial-49",
+      "document": {
+        "id": "PMID:41088068",
+        "url": "https://europepmc.org/article/MED/41088068",
+        "file": "41088068.txt",
+        "sha256": "aa05cc127fa18f6e64923e1161993a08732398994a1a98a0c93e1d6a30b26102"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 49,
+      "page": null,
+      "supporting_words": [
+        "49 patients"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03337425, actual enrollment",
+        "answer": 46
+      }
+    },
+    {
+      "id": "trial-50",
+      "document": {
+        "id": "PMID:35331251",
+        "url": "https://europepmc.org/article/MED/35331251",
+        "file": "35331251.txt",
+        "sha256": "d5e8bcfda1f1ad30c1ba9d3af0c434dd9f22f31320afbabc130267c128875b0b"
+      },
+      "question": "How many people were enrolled, randomized or studied, as the abstract itself states it?",
+      "answer": 24,
+      "page": null,
+      "supporting_words": [
+        "24 participants"
+      ],
+      "status": "not confirmed by a person",
+      "read_by": [
+        {
+          "who": "AI tool",
+          "person": false,
+          "how": "read the abstract once, after both rule versions had run and after seeing the registry number",
+          "date": "2026-12-24"
+        }
+      ],
+      "other_record": {
+        "source": "ClinicalTrials.gov NCT03590340, actual enrollment",
+        "answer": 104
+      }
+    }
+  ]
+}

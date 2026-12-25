@@ -1,0 +1,10 @@
+WHAT THE READING CODE MUST DO (both versions)
+1. Input: the abstract. Output: one whole number or "cannot read", the reason, and the quoted words.
+2. Remove page markup. Turn written numbers of ten or more into digits. Join thousands ("1,183" is 1183). Dates and years are not counts. Percentages, decimals and ranges are not counts. Numbers below 5 are not counts.
+3. Look for the best kind of statement first, and stop at the first kind that gives anything:
+   a. a number of people enrolled, recruited, randomised or randomly assigned;
+   b. "a total of N" people, or N people included, participated, completed or took part;
+   c. any other plain count of people, skipping a count that belongs to one treatment arm;
+   d. "n = N" on its own.
+4. If that kind gives exactly one number, return it. If it gives two or more different numbers, answer "cannot read".
+5. The registry number is never an input.

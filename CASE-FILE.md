@@ -1,0 +1,52 @@
+# The case file
+
+A case file is one JSON file that you can write in any text editor. This one has a single case:
+
+```json
+{
+  "format": "record-check cases 1",
+  "name": "my papers",
+  "cases": [
+    {
+      "id": "paper-01",
+      "document": {"id": "PMID:00000000", "url": "https://example.org/paper", "file": "paper-01.txt"},
+      "question": "How many people were enrolled?",
+      "answer": 120,
+      "page": 3,
+      "supporting_words": ["A total of 120 patients were enrolled"],
+      "status": "confirmed by two people",
+      "read_by": [
+        {"who": "Reader A", "person": true, "how": "read page 3 without seeing the other answer", "date": "2027-01-15"},
+        {"who": "Reader B", "person": true, "how": "read page 3 without seeing the other answer", "date": "2027-01-16"}
+      ]
+    }
+  ]
+}
+```
+
+Copy the status and the two readers only if they are true for your case. If one person has read the document, leave out Reader B and write "confirmed by one person".
+
+| Field | Needed | What to write |
+|---|---|---|
+| `id` | yes | A short name used once in the file. |
+| `document` | yes | `id`: the public number or name of the document. `file`: its name in the documents folder, or `subfolder/name`. `url`: where to find it. `sha256`: its fingerprint, which `freeze` adds. Several cases may use the same document. |
+| `question` | yes | What the program must answer. |
+| `answer` | yes | A number such as `1250`, without quotes, commas or a unit; a short text such as `"yes"`; or `null` if the document does not state it. |
+| `page` | no | The page that holds the answer. |
+| `supporting_words` | if there is an answer | A list of short quotes that hold the answer. `verify` checks that they are in the document. A quote may not begin or end inside a number: `40 patients` is not found in `640 patients`. |
+| `status` | yes | `"not confirmed by a person"`, `"confirmed by one person"` or `"confirmed by two people"`. |
+| `read_by` | yes | One entry for each reading: `who`, `person` (`true` or `false`), `how`, and a `date` if you have it. A name or a short code is enough for `who`. |
+| `other_record` | no | `source` and `answer`: what another public record says. It is compared and never used as the right answer. |
+| `note` | no | Anything a later reader should know. |
+
+At the top, `about` and `how_to_get_documents` are optional. If you cannot share the documents, say there how to fetch them.
+
+**The status must match the readings.** A case may say "confirmed by two people" only if `read_by` names two different people. An answer read by a program or an AI tool has `"person": false` and stays "not confirmed by a person."
+
+**How answers are compared.** Numbers must be equal; `2,393` and `2393` are the same. For text, capitals and extra spaces do not matter. If the answer is `null`, "cannot read" is the right response and any answer from the program is wrong. The report counts these cases in a line of their own.
+
+**Units and dates.** Put the unit in the question, as in "What is the rated load, in kilograms?" A program that answers `1250 kg` is marked wrong. Write a date as text in one form, such as `"2027-03-03"`, and ask for that form in the question, because `3 March 2027` is a different text.
+
+**The documents.** They must be plain UTF-8 text files. A file that is empty or in another encoding stops the check, so that it never looks like "cannot read".
+
+**The fingerprint.** `record-check freeze cases.json` writes a `fingerprint` line made from everything else in the file. If anything changes later, the next run stops and says so. If the change is right, freeze again. The saved run keeps the earlier answers, so a changed answer still fails the check until someone saves a new run.

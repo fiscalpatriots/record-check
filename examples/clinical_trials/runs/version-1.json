@@ -1,0 +1,409 @@
+{
+  "format": "record-check run 1",
+  "made_with": "record-check 0.1.0",
+  "reader": "examples/clinical_trials/enrol_rule_v1.py:read",
+  "cases": "clinical trial enrollment, pilot of December 2026",
+  "cases_fingerprint": "a0bf84979a50a81d96c018d4a1b9aeeb4af618711753467caf63bf97e6a7e37c",
+  "results": [
+    {
+      "id": "trial-01",
+      "answer": 83,
+      "reason": "enrolled or randomised",
+      "words": "83 participants were enrolled",
+      "expected": 83,
+      "result": "right"
+    },
+    {
+      "id": "trial-02",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": null,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-03",
+      "answer": 30,
+      "reason": "total or included",
+      "words": "total of 30 spastic bilateral children",
+      "expected": 30,
+      "result": "right"
+    },
+    {
+      "id": "trial-04",
+      "answer": 59,
+      "reason": "enrolled or randomised",
+      "words": "59 patients with CDD were randomized",
+      "expected": 59,
+      "result": "right"
+    },
+    {
+      "id": "trial-05",
+      "answer": 10,
+      "reason": "only count of people",
+      "words": "10 participants",
+      "expected": 10,
+      "result": "right"
+    },
+    {
+      "id": "trial-06",
+      "answer": 87,
+      "reason": "total or included",
+      "words": "total of 87 patients",
+      "expected": 173,
+      "result": "wrong"
+    },
+    {
+      "id": "trial-07",
+      "answer": null,
+      "reason": "more than one number: 53 / 233",
+      "words": "233 total patients",
+      "expected": 233,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-08",
+      "answer": 20,
+      "reason": "only count of people",
+      "words": "20 healthy male CCK-4-sensitive volunteers",
+      "expected": 20,
+      "result": "right"
+    },
+    {
+      "id": "trial-09",
+      "answer": null,
+      "reason": "more than one number: 7398 / 40727",
+      "words": "n = 7398",
+      "expected": 48125,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-10",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": null,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-11",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": 100,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-12",
+      "answer": 24,
+      "reason": "only count of people",
+      "words": "24 subjects",
+      "expected": null,
+      "result": "wrong"
+    },
+    {
+      "id": "trial-13",
+      "answer": 30,
+      "reason": "enrolled or randomised",
+      "words": "30 middle-aged (35-50), physically active patients who were randomized",
+      "expected": 30,
+      "result": "right"
+    },
+    {
+      "id": "trial-14",
+      "answer": 64,
+      "reason": "only count of people",
+      "words": "64 randomized study participants",
+      "expected": 64,
+      "result": "right"
+    },
+    {
+      "id": "trial-15",
+      "answer": null,
+      "reason": "more than one number: 100 / 200",
+      "words": "200 patients were prospectively randomized",
+      "expected": 200,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-16",
+      "answer": 19,
+      "reason": "enrolled or randomised",
+      "words": "enrolled 19 patients",
+      "expected": 19,
+      "result": "right"
+    },
+    {
+      "id": "trial-17",
+      "answer": 154,
+      "reason": "enrolled or randomised",
+      "words": "154 women randomised",
+      "expected": 154,
+      "result": "right"
+    },
+    {
+      "id": "trial-18",
+      "answer": 50,
+      "reason": "total or included",
+      "words": "50 patients were included",
+      "expected": 50,
+      "result": "right"
+    },
+    {
+      "id": "trial-19",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": null,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-20",
+      "answer": 158,
+      "reason": "enrolled or randomised",
+      "words": "158 subjects were randomized",
+      "expected": 158,
+      "result": "right"
+    },
+    {
+      "id": "trial-21",
+      "answer": 18,
+      "reason": "total or included",
+      "words": "18 women with PCOS participated",
+      "expected": 18,
+      "result": "right"
+    },
+    {
+      "id": "trial-22",
+      "answer": 105,
+      "reason": "enrolled or randomised",
+      "words": "recruited 105 adults",
+      "expected": 105,
+      "result": "right"
+    },
+    {
+      "id": "trial-23",
+      "answer": 71,
+      "reason": "enrolled or randomised",
+      "words": "71 patients were enrolled",
+      "expected": 71,
+      "result": "right"
+    },
+    {
+      "id": "trial-24",
+      "answer": 24,
+      "reason": "enrolled or randomised",
+      "words": "24 patients were randomized",
+      "expected": 24,
+      "result": "right"
+    },
+    {
+      "id": "trial-25",
+      "answer": 73,
+      "reason": "enrolled or randomised",
+      "words": "73 patients enrolled",
+      "expected": 73,
+      "result": "right"
+    },
+    {
+      "id": "trial-26",
+      "answer": 2393,
+      "reason": "total or included",
+      "words": "total of 2393 patients",
+      "expected": 2393,
+      "result": "right"
+    },
+    {
+      "id": "trial-27",
+      "answer": 46,
+      "reason": "enrolled or randomised",
+      "words": "46 patients undergoing PDT were randomized",
+      "expected": 46,
+      "result": "right"
+    },
+    {
+      "id": "trial-28",
+      "answer": 14,
+      "reason": "only count of people",
+      "words": "14 young healthy volunteers",
+      "expected": 14,
+      "result": "right"
+    },
+    {
+      "id": "trial-29",
+      "answer": null,
+      "reason": "more than one number: 30 / 153 / 340",
+      "words": "340 participants",
+      "expected": 340,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-30",
+      "answer": 80,
+      "reason": "enrolled or randomised",
+      "words": "80 adolescents with fixed orthodontic appliances in both arches were randomized",
+      "expected": 80,
+      "result": "right"
+    },
+    {
+      "id": "trial-31",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": 24,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-32",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": 63,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-33",
+      "answer": 28,
+      "reason": "only count of people",
+      "words": "28 women",
+      "expected": 28,
+      "result": "right"
+    },
+    {
+      "id": "trial-34",
+      "answer": 50,
+      "reason": "total or included",
+      "words": "50 patients with chronic pruritus were included",
+      "expected": 50,
+      "result": "right"
+    },
+    {
+      "id": "trial-35",
+      "answer": 146,
+      "reason": "enrolled or randomised",
+      "words": "146 patients were randomly allocated",
+      "expected": 146,
+      "result": "right"
+    },
+    {
+      "id": "trial-36",
+      "answer": 78,
+      "reason": "only count of people",
+      "words": "78 pregnant women",
+      "expected": 78,
+      "result": "right"
+    },
+    {
+      "id": "trial-37",
+      "answer": 87,
+      "reason": "enrolled or randomised",
+      "words": "87 participants were randomized",
+      "expected": 87,
+      "result": "right"
+    },
+    {
+      "id": "trial-38",
+      "answer": 604,
+      "reason": "total or included",
+      "words": "total of 604 patients",
+      "expected": 72,
+      "result": "wrong"
+    },
+    {
+      "id": "trial-39",
+      "answer": 87,
+      "reason": "total or included",
+      "words": "total of 87 children",
+      "expected": 87,
+      "result": "right"
+    },
+    {
+      "id": "trial-40",
+      "answer": 308,
+      "reason": "enrolled or randomised",
+      "words": "308 patients requiring IJV catheterization were randomly assigned",
+      "expected": 308,
+      "result": "right"
+    },
+    {
+      "id": "trial-41",
+      "answer": 62,
+      "reason": "enrolled or randomised",
+      "words": "62 adult patients who were scheduled for a unilateral TKA were randomized",
+      "expected": 62,
+      "result": "right"
+    },
+    {
+      "id": "trial-42",
+      "answer": 63,
+      "reason": "enrolled or randomised",
+      "words": "randomly assigned 63 healthy young adults",
+      "expected": 63,
+      "result": "right"
+    },
+    {
+      "id": "trial-43",
+      "answer": 34,
+      "reason": "total or included",
+      "words": "34 adults completed",
+      "expected": null,
+      "result": "wrong"
+    },
+    {
+      "id": "trial-44",
+      "answer": 48,
+      "reason": "enrolled or randomised",
+      "words": "enrolled 48 young adults",
+      "expected": 1053,
+      "result": "wrong"
+    },
+    {
+      "id": "trial-45",
+      "answer": 38,
+      "reason": "enrolled or randomised",
+      "words": "38 patients with cervical myelopathy undergoing posterior cervical decompression and fusion were ...",
+      "expected": 38,
+      "result": "right"
+    },
+    {
+      "id": "trial-46",
+      "answer": null,
+      "reason": "more than one number: 19 / 20",
+      "words": "n=19",
+      "expected": 39,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-47",
+      "answer": 47,
+      "reason": "total or included",
+      "words": "47 in the placebo group) and 117 participants completed",
+      "expected": 145,
+      "result": "wrong"
+    },
+    {
+      "id": "trial-48",
+      "answer": null,
+      "reason": "no number found",
+      "words": "",
+      "expected": 262,
+      "result": "cannot read"
+    },
+    {
+      "id": "trial-49",
+      "answer": 49,
+      "reason": "only count of people",
+      "words": "49 patients",
+      "expected": 49,
+      "result": "right"
+    },
+    {
+      "id": "trial-50",
+      "answer": 24,
+      "reason": "only count of people",
+      "words": "24 participants",
+      "expected": 24,
+      "result": "right"
+    }
+  ]
+}

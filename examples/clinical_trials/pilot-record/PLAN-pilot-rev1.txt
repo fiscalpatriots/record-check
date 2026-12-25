@@ -1,0 +1,35 @@
+SECOND-FIELD PILOT: PLAN, written before any sampled record was fetched
+Written: 24 Dec 2026 05:16:26 PM (clock read). Plan and code written by an AI tool for the applicant.
+Seen before writing: two registry records from March 2016 and one unrelated 1892 article, fetched only to confirm the public interfaces answer. Neither year is used below.
+
+QUESTION
+Can a fixed rule read the number of people enrolled from the abstract of a published clinical trial report, and compare it with the "actual enrolment" in the public trial registry?
+
+SOURCES (public, no sign-in)
+Registry: ClinicalTrials.gov public interface, version 2. Abstracts: Europe PMC public interface.
+
+WHICH TRIALS
+Interventional; status completed; enrolment type "actual"; exactly one linked publication of type RESULT or DERIVED in the registry record.
+The publication must: be found in Europe PMC with an abstract; carry the publication type "Randomized Controlled Trial"; name the same trial number in its abstract; and have a title without any of these words: protocol, rationale, design, secondary, post hoc, post-hoc, subgroup, pooled, follow-up, baseline, substudy, sub-study, ancillary, exploratory.
+PRACTICE SET: primary completion in 2018, 40 trials, seed 20261223. The rule may be changed freely on these. No result from them is a test result.
+TEST SET: primary completion in 2019, 50 trials, seed 20261224. Nobody and no program looks at these abstracts until the rule is frozen.
+Drawing: list every registry record that qualifies, sort by trial number, shuffle with the seed, walk down the list, keep each trial whose publication qualifies until the set is full. Every trial looked at and the reason for leaving it out is saved.
+
+THE RULE
+Code finds numbers tied to words such as "were randomised" or "patients were enrolled". It returns one number or "cannot read". If the best kind of statement gives two different numbers, the answer is "cannot read". The registry number is never shown to the reading code.
+
+HOW A CASE IS SCORED
+MATCH: the number read equals the registry's actual enrolment exactly.
+MISMATCH: a number was read and it differs, by any amount.
+CANNOT READ: no number, or more than one candidate.
+
+MARKS SET NOW
+1. A number is read in at least 60 percent of the 50 test cases.
+2. Of the numbers read, at least 95 percent are the enrolled or randomised number the abstract itself states. This is judged by a second reading of all 50 abstracts after the run. In this pilot that reading is done by an AI tool and is labelled so; a person has not done it.
+There is no mark for the share that match the registry. A mismatch can be a real difference (enrolled against randomised, or a registry entry never updated) and is a finding to read.
+
+THE REWRITE TEST
+The first 20 test cases in drawn order are the frozen set. After the rule is frozen, and before any test result is seen, the AI tool rewrites the reading code: same written behaviour, new structure. It also writes its own small set of unit tests for both versions. Then both versions run on the 20 frozen cases, and as an extra on all 50. Reported: how many unit tests each version passes, and every case whose answer moved. The rewrite is done in good faith; no fault is planted. If nothing moves, that is reported.
+
+AFTER THE RUN
+No rule change. If a bug stops the program from running, both runs are kept and reported. Results are reported whether or not a mark is met.
