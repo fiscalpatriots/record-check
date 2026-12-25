@@ -13,6 +13,7 @@ FORMAT = "record-check cases 1"
 NOT_CONFIRMED = "not confirmed by a person"
 AFTER_SEEING = "confirmed by one person after seeing another answer"  # reported apart: it is not independent
 PEOPLE_NEEDED = {NOT_CONFIRMED: 0, AFTER_SEEING: 1, "confirmed by one person": 1, "confirmed by two people": 2}
+NO_ANSWER = "no answer on file"  # nobody has read the document yet, so the case holds a question and no answer
 
 
 class RecordCheckError(Exception):
@@ -76,6 +77,23 @@ def flat(text):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip().casefold()
 
 
+def has_answer(case):
+    """False if nobody has read the document yet. An answer of null is an answer: the document does not state it."""
+    return "answer" in case
+
+
+def confirmed(case):
+    """True if at least one person has read the answer."""
+    return PEOPLE_NEEDED.get(case.get("status"), 0) > 0
+
+
+def unread_problems(case):
+    """A case that says "no answer on file" must not hold parts of one, or a slip would hide an answer."""
+    extra = [name for name in ("answer", "supporting_words", "read_by")
+             if (name in case if name == "answer" else case.get(name))]
+    return [f'status says "{NO_ANSWER}" but the case has {" and ".join(extra)}'] if extra else []
+
+
 def case_problems(case):
     """Everything wrong with one case, as a list of sentences."""
     bad = []
@@ -91,6 +109,8 @@ def case_problems(case):
             bad.append("sha256 must be the 64 characters that freeze writes (delete that line and freeze again)")
     if not is_text(case.get("question")):
         bad.append("question is missing")
+    if case.get("status") == NO_ANSWER:
+        return bad + unread_problems(case)
     if "answer" not in case:
         bad.append("answer is missing (write null if the document does not state it)")
     answer = case.get("answer")
@@ -108,9 +128,12 @@ def case_problems(case):
     ):
         bad.append("read_by must list who read the document, how, and whether that is a person (true or false)")
         readers = []
+    if any(not isinstance(r.get("saw_another_answer", False), bool) or
+           ("replaced_status" in r and "replaced_answer" not in r) for r in readers):
+        bad.append("saw_another_answer must be true or false, and replaced_status needs a replaced_answer")
     status = case.get("status")
     if not isinstance(status, str) or status not in PEOPLE_NEEDED:
-        bad.append("status must be one of: " + "; ".join(PEOPLE_NEEDED))
+        bad.append("status must be one of: " + "; ".join([*PEOPLE_NEEDED, NO_ANSWER]))
     else:
         people = {flat(r["who"]) for r in readers if r["person"]}
         if len(people) < PEOPLE_NEEDED[status]:
@@ -119,6 +142,15 @@ def case_problems(case):
     if other is not None and not (isinstance(other, dict) and is_text(other.get("source")) and "answer" in other):
         bad.append("other_record needs a source and an answer")
     return bad
+
+
+def sample_problems(samples):
+    """Everything wrong with the recorded random draws, as a list of sentences."""
+    good = isinstance(samples, list) and all(
+        isinstance(s, dict) and is_text(s.get("seed")) and isinstance(s.get("documents"), list)
+        and all(is_text(d) for d in s["documents"]) and s.get("size") == len(s["documents"])
+        and is_number(s.get("drawn_from")) for s in samples)
+    return [] if good else ["samples must be the list that record-check sample writes (delete it and draw again)"]
 
 
 def fingerprint(data):
@@ -145,6 +177,7 @@ def load_cases(path, check_fingerprint=True):
             bad.append(f"{name}: this id is used twice")
         seen.add(name)
         bad += [f"{name}: {b}" for b in case_problems(case)]
+    bad += sample_problems(data.get("samples", []))
     if bad:
         raise RecordCheckError(f"{path} has {len(bad)} problem(s):\n  " + "\n  ".join(bad))
     if check_fingerprint and "fingerprint" in data and data["fingerprint"] != fingerprint(data):

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0, 25 December 2026, not released
+
+First version of reading on demand. AI tools wrote it, its tests and its pages on one day. No software professional has reviewed it, and no outside team has tried it.
+
+- A case may now hold a document and a question and no answer. Its status is "no answer on file".
+- `compare` and `run --against` list every moved answer that has none on file as "needs a person to read", and the check fails until someone has read it, whatever `--fail-on` says. Moved answers with a confirmed answer are judged as before. The two answers of an unread case are not printed unless you add `--show-answers`, so that the person can read first.
+- `confirm` records what a person read: the answer, a quote, who, when, how, and whether they had seen another answer. It sets the status, looks the quote up if the document is there, and refuses to change a different answer without `--replace`.
+- `sample` draws documents at random and records the seed and the draw in the case file.
+- Each of these reports has a short line: readings used so far, moved answers judged automatically, and moved answers still needing a person.
+- A moved answer judged by one that no person has confirmed, such as an AI tool's, is judged as before and is now also named as needing a person. Whether the check passes on it has not changed.
+- A worked example on the 50 trials that starts with no answers. It replays answers already on file; no new person read anything.
+- Files: a case file or a saved run that uses the new parts cannot be read by 0.1.0. Files made with 0.1.0 still work.
+
 ## 0.1.0, 25 December 2026
 
 First working version.

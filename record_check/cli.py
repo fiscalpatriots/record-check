@@ -1,13 +1,14 @@
 """The command line. Exit codes: 0 the check passed, 1 the check failed, 2 the check could not be run."""
 import argparse
 import contextlib
+import secrets
 import sys
 import traceback
 from collections import Counter
 from pathlib import Path
 
-from . import __version__, cases, judge, readers
-from .cases import RecordCheckError, one_line
+from . import __version__, cases, judge, on_demand, readers
+from .cases import NO_ANSWER, RecordCheckError, confirmed, has_answer, one_line
 
 PASSED, FAILED, NOT_RUN = 0, 1, 2
 
@@ -35,14 +36,66 @@ def print_answers_from(data):
     mark = "matches the file" if "fingerprint" in data else "none yet (run: record-check freeze)"
     print(f"Cases: {one_line(data['name'])}, {some(total, 'case')}. Fingerprint: {mark}.")
     for status, n in Counter(c["status"] for c in data["cases"]).items():
-        print(f"Answers in the case file: {n} of {total} {status}.")
+        print(f"No answer on file yet: {n} of {total}." if status == NO_ANSWER else
+              f"Answers in the case file: {n} of {total} {status}.")
+    for name, old, new in on_demand.replaced(data):
+        print(f"A confirmed answer was replaced later: {name}, {judge.show(old)} -> {judge.show(new)}.")
     print('CAUTION: here "right" means only "equal to the answer in the case file".')
     print()
 
 
+def print_used(data, found=None):
+    """The short report line: what people have read so far, and what is left for them."""
+    used = f"Readings used so far: {on_demand.readings(data)}."
+    if found is None:
+        done = sum(confirmed(c) for c in data["cases"])
+        print(f"{used} Cases with a confirmed answer: {done} of {len(data['cases'])}.")
+    else:
+        done = sum(confirmed(m["case"]) for m in found)
+        print(f"{used} Moved answers judged automatically: {done}. "
+              f"Moved answers still needing a person: {len(found) - done}.")
+
+
+def print_sample(data, run):
+    """Where each recorded random sample stands, and what it shows about the later run."""
+    got = {r["id"]: r["answer"] for r in run["results"]}
+    groups = on_demand.documents(data)
+    for s in data.get("samples", []):
+        members = [groups[d] for d in s["documents"] if d in groups]
+        left = [one_line(group[0]["id"]) for group in members if not all(confirmed(c) for c in group)]
+        line = f"Random sample (seed {one_line(s['seed'])}): {len(members) - len(left)} of {s['size']} documents confirmed."
+        if len(members) < s["size"]:
+            line += f" {s['size'] - len(members)} no longer in the case file."
+        read = [c for group in members for c in group if confirmed(c) and c["id"] in got]
+        wrong = [c["id"] for c in read if judge.judge(got[c["id"]], c["answer"]) == judge.WRONG]
+        print(line + (f" The later run is wrong on {len(wrong)} of {some(len(read), 'case')} read in it"
+                      + (f": {', '.join(wrong)}." if wrong else ".") if read else ""))
+        if left:
+            print(f"  Still to read: {', '.join(left)}")
+
+
+def print_unread(found, show_answers):
+    """The moved answers that nobody can judge yet. The two answers stay hidden, so that the person can read first."""
+    unread = [m for m in found if m["kind"] == judge.UNREAD]
+    if not unread:
+        return
+    print(f"{judge.UNREAD.capitalize()}, because the case file has no answer:")
+    for m in unread:
+        case, doc = m["case"], m["case"]["document"]
+        values = f"  {judge.show(m['before']['answer'])} -> {judge.show(m['now']['answer'])}" if show_answers else ""
+        print(f"  {case['id']}{values}  {one_line(doc['id'])}  {one_line(doc.get('url') or doc['file'])}".rstrip())
+    if show_answers:
+        print("Whoever reads these after seeing the answers above should record it with --saw-another-answer.")
+    else:
+        print("The two answers are not shown, so that the person can read first (--show-answers prints them).")
+    print("To record what the document says: record-check confirm (record-check confirm --help lists the parts)")
+
+
 def print_counts(data, runs, heads):
-    table("Compared with the answers in the case file", judge.RESULTS, [judge.count(data, r) for r in runs], heads)
-    silent = {c["id"] for c in data["cases"] if c["answer"] is None}
+    counts = [judge.count(data, r) for r in runs]
+    rows = judge.RESULTS + ((NO_ANSWER,) if any(c[NO_ANSWER] for c in counts) else ())
+    table("Compared with the answers in the case file", rows, counts, heads)
+    silent = {c["id"] for c in data["cases"] if has_answer(c) and c["answer"] is None}
     if silent:
         kept = [sum(r["id"] in silent and r["answer"] is None for r in run["results"]) for run in runs]
         print(f'In {some(len(silent), "case")} the document states no answer, so "cannot read" is the right response '
@@ -67,7 +120,7 @@ def print_case(case, result):
 
 def print_wrong(data, run):
     got = {r["id"]: r for r in run["results"]}
-    wrong = [c for c in data["cases"] if judge.judge(got[c["id"]]["answer"], c["answer"]) == judge.WRONG]
+    wrong = [c for c in data["cases"] if has_answer(c) and judge.judge(got[c["id"]]["answer"], c["answer"]) == judge.WRONG]
     if wrong:
         print(f"{len(wrong)} wrong:")
     for c in wrong:
@@ -82,21 +135,29 @@ def print_every(data, run):
     print("Every case:")
     for c in data["cases"]:
         r = got[c["id"]]
-        result = judge.judge(r["answer"], c["answer"])
+        result = judge.judge(r["answer"], c["answer"]) if has_answer(c) else NO_ANSWER
         why = f"  ({one_line(r['reason'])})" if r["answer"] is None and r.get("reason") else ""
         print(f"  {c['id']:<12} {result:<12} {'' if r['answer'] is None else judge.show(r['answer'])}{why}".rstrip())
     print()
 
 
-def report_moves(data, before, now, fail_on, runs_with_keys):
+def report_moves(data, before, now, fail_on, runs_with_keys, show_answers=False):
     """List every answer that moved and say whether the check passed."""
     found = judge.moves(data, before, now)
     print(f"{some(len(found), 'answer')} moved." if found else "No answer moved.")
     for m in found:
+        if m["kind"] == judge.UNREAD:
+            continue
         label = m["kind"].upper() if m["kind"] in judge.FAIL_ON[judge.DEFAULT_FAIL_ON] else m["kind"]
         print(f"  {m['case']['id']}  {judge.show(m['before']['answer'])} -> {judge.show(m['now']['answer'])}  {label}")
         if m["kind"] != judge.BETTER:
             print_case(m["case"], m["now"])
+    print_unread(found, show_answers)
+    guessed = [m["case"]["id"] for m in found if m["kind"] != judge.UNREAD and not confirmed(m["case"])]
+    if guessed:
+        print(f"Judged by an answer that no person has confirmed, so a person should read: {', '.join(guessed)}")
+    print_used(data, found)
+    print_sample(data, now)
     lost = [m["case"]["id"] for m in found if m["kind"] == judge.LOST]
     if lost:
         print(f'Right answers that became "cannot read": {", ".join(lost)}')
@@ -126,8 +187,11 @@ def report_moves(data, before, now, fail_on, runs_with_keys):
     elif any(run.get("cases_fingerprint") != cases.fingerprint(data) for run in runs_with_keys):
         print("The case file changed since a run was saved, but none of the answers in that run did.\n")
     stop = Counter(m["kind"] for m in found if m["kind"] in judge.FAIL_ON[fail_on])
+    unread = stop.pop(judge.UNREAD, 0)
     if stop:
         reasons.append(tally(stop))
+    if unread:
+        reasons.append(f"{some(unread, 'moved answer')} {'needs' if unread == 1 else 'need'} a person to read")
     if reasons:
         print("CHECK FAILED: " + "; ".join(reasons) + ". A person should look before this change goes in.")
         return FAILED
@@ -183,9 +247,11 @@ def cmd_run(args):
         print_every(data, now)
     code = PASSED
     if before:
-        code = report_moves(data, before, now, args.fail_on, [before])
+        code = report_moves(data, before, now, args.fail_on, [before], args.show_answers)
     else:
         print_wrong(data, now)
+        print_used(data)
+        print_sample(data, now)
     if args.save:
         same_file = args.against and Path(args.save).resolve() == Path(args.against).resolve()
         if same_file and code == FAILED:
@@ -203,7 +269,45 @@ def cmd_compare(args):
     before, now = judge.load_run(args.before, data), judge.load_run(args.now, data)
     print_answers_from(data)
     print_counts(data, [before, now], ["before", "now"])
-    return report_moves(data, before, now, args.fail_on, [before, now])
+    return report_moves(data, before, now, args.fail_on, [before, now], args.show_answers)
+
+
+def cmd_confirm(args):
+    data = cases.load_cases(args.cases)
+    answer = None if args.not_stated else on_demand.typed_answer(args.answer)
+    path = cases.document_path(docs_folder(args), on_demand.find(data, args.case))
+    text = cases.document_text(path) if args.docs or path.is_file() else None
+    data, case = on_demand.confirm(
+        data, args.case, answer, args.who.strip(), args.how.strip(), on_demand.typed_date(args.date),
+        args.saw_another_answer, args.words, args.page, args.note, args.replace, text)
+    cases.write_json(args.cases, data)
+    says = "the document does not state it" if case["answer"] is None else judge.show(case["answer"])
+    print(f"Recorded for {case['id']}: {says}.\nStatus: {case['status']}.")
+    if text is None:
+        print("The document is not here, so the quoted words were not looked up.")
+    print_used(data)
+    return PASSED
+
+
+def cmd_sample(args):
+    data = cases.load_cases(args.cases)
+    seed = args.seed.strip() if args.seed is not None else str(secrets.randbelow(10 ** 9))
+    if not seed or not seed.isprintable():
+        raise RecordCheckError("the seed must be one line of ordinary characters")
+    data, sample, new = on_demand.add_sample(data, args.size, seed, on_demand.typed_date(None))
+    if new:
+        cases.write_json(args.cases, data)
+    print(f"Random sample of {sample['size']} of {sample['drawn_from']} documents, seed {seed}, "
+          + ("recorded in the case file." if new else "was already in the case file. Nothing was added."))
+    groups = on_demand.documents(data)
+    for name in sample["documents"]:
+        group = groups.get(name, [])
+        state = "confirmed" if group and all(confirmed(c) for c in group) else "to read"
+        print(f"  {', '.join(c['id'] for c in group)}  {one_line(name)}  {state}")
+    if len(data["samples"]) > 1:
+        print(f"CAUTION: the case file now records {len(data['samples'])} draws. Report them all, not the best one.")
+    print_used(data)
+    return PASSED
 
 
 def cmd_freeze(args):
@@ -258,6 +362,13 @@ def seconds(text):
     return value
 
 
+def whole(text):
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("give a whole number above 0")
+    return value
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="record-check",
@@ -281,6 +392,10 @@ def build_parser():
                             "given where the document states none. wrong-only: the same, but a right answer that became "
                             "cannot read passes. worse: also a new wrong answer. any: any answer that moved.")
 
+    def add_show_answers(p):
+        p.add_argument("--show-answers", action="store_true",
+                       help="also print the two answers of a moved case that still needs a person to read it")
+
     p = add("run", cmd_run, "Run a reader on every case and report right, wrong or cannot read.")
     p.add_argument("cases", help="the case file")
     which = p.add_mutually_exclusive_group(required=True)
@@ -289,6 +404,7 @@ def build_parser():
     add_docs(p)
     p.add_argument("--against", metavar="RUN", help="a saved run; list every answer that moved since then")
     add_fail_on(p)
+    add_show_answers(p)
     p.add_argument("--save", metavar="RUN", help="save this run to a file")
     p.add_argument("--all", action="store_true", help="also print the result of every case")
     p.add_argument("--timeout", type=seconds, default=readers.TIME_LIMIT, metavar="SECONDS",
@@ -300,6 +416,33 @@ def build_parser():
     p.add_argument("now")
     p.add_argument("--cases", required=True, help="the case file")
     add_fail_on(p)
+    add_show_answers(p)
+
+    p = add("confirm", cmd_confirm, "Record the answer that a person read in one document.")
+    p.add_argument("cases", help="the case file")
+    p.add_argument("case", help="the id of the case")
+    which = p.add_mutually_exclusive_group(required=True)
+    which.add_argument("--answer", help='what the document states: a number, or text such as "yes"')
+    which.add_argument("--not-stated", action="store_true", help="the document does not state it")
+    p.add_argument("--words", action="append", default=[], metavar="QUOTE",
+                   help="short words from the document that hold the answer (may be given more than once)")
+    p.add_argument("--who", required=True, help="who read it: a name or a short code")
+    p.add_argument("--how", required=True, help="how it was read, such as \"read page 3\"")
+    p.add_argument("--date", metavar="YYYY-MM-DD", help="when it was read (default: today)")
+    saw = p.add_mutually_exclusive_group(required=True)
+    saw.add_argument("--saw-no-other-answer", dest="saw_another_answer", action="store_false",
+                     help="the person read the document before seeing any answer to this question")
+    saw.add_argument("--saw-another-answer", dest="saw_another_answer", action="store_true",
+                     help="the person had seen another answer first, such as the program's or an AI tool's")
+    p.add_argument("--page", help="the page that holds the answer")
+    p.add_argument("--note", help="anything a later reader should know")
+    p.add_argument("--replace", action="store_true", help="replace a different answer that is on file")
+    add_docs(p)
+
+    p = add("sample", cmd_sample, "Draw a random sample of documents to read up front, and record it.")
+    p.add_argument("cases", help="the case file")
+    p.add_argument("--size", type=whole, required=True, metavar="N", help="how many documents")
+    p.add_argument("--seed", help="any text or number; the same one gives the same draw (default: a random number)")
 
     p = add("freeze", cmd_freeze, "Write the fingerprint into a case file, so that a changed answer shows.")
     p.add_argument("cases", help="the case file")

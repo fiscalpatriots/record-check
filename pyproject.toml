@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "record-check"
-version = "0.1.0"
+version = "0.2.0"
 description = "Test a program that reads facts from documents against answers read from those documents"
 readme = "README.md"
 requires-python = ">=3.9"

@@ -2,7 +2,7 @@
 import re
 from collections import Counter
 
-from .cases import RecordCheckError, fingerprint, flat, is_number, is_text, one_line, read_json
+from .cases import NO_ANSWER, RecordCheckError, fingerprint, flat, has_answer, is_number, is_text, one_line, read_json
 from .readers import CANNOT_READ
 
 RUN_FORMAT = "record-check run 1"
@@ -16,6 +16,7 @@ LOST = "right answer lost"
 NEW_WRONG = "new wrong answer"
 STILL_WRONG = "wrong before and after"
 BETTER = "better"
+UNREAD = "needs a person to read"  # the answer moved, and the case file has no answer to judge it by
 KINDS = {
     (RIGHT, WRONG): HARMFUL,
     (RIGHT, CANNOT_READ): LOST,
@@ -25,13 +26,13 @@ KINDS = {
     (CANNOT_READ, RIGHT): BETTER,
     (WRONG, CANNOT_READ): BETTER,
 }
-ORDER = [HARMFUL, UNFOUNDED, LOST, NEW_WRONG, STILL_WRONG, BETTER]
+ORDER = [HARMFUL, UNFOUNDED, LOST, NEW_WRONG, UNREAD, STILL_WRONG, BETTER]
 
-# --fail-on: which moves make the check fail.
+# --fail-on: which moves make the check fail. A move that nobody can judge yet fails it always.
 FAIL_ON = {
-    "wrong-only": {HARMFUL, UNFOUNDED},
-    "right-lost": {HARMFUL, UNFOUNDED, LOST},
-    "worse": {HARMFUL, UNFOUNDED, LOST, NEW_WRONG},
+    "wrong-only": {HARMFUL, UNFOUNDED, UNREAD},
+    "right-lost": {HARMFUL, UNFOUNDED, LOST, UNREAD},
+    "worse": {HARMFUL, UNFOUNDED, LOST, NEW_WRONG, UNREAD},
     "any": set(ORDER),
 }
 DEFAULT_FAIL_ON = "right-lost"
@@ -58,6 +59,16 @@ def same(a, b, key):
     return _form(a, key) == _form(b, key)
 
 
+def moved(a, b, case):
+    """Whether two answers differ. With no answer on file, they are the same only if they would be so whichever is right.
+
+    So "2,393" and "2393" count as moved until a person has read the document. A needless flag costs one reading; a
+    move that is not shown could cost more."""
+    if has_answer(case):
+        return not same(a, b, case["answer"])
+    return not (same(a, b, a) and same(a, b, b))
+
+
 def judge(answer, key):
     """key is the answer in the case file. None means the document does not state it, so any answer is wrong."""
     if answer is None:
@@ -66,14 +77,20 @@ def judge(answer, key):
 
 
 def make_run(data, results, reader, made_with):
-    keys = {c["id"]: c["answer"] for c in data["cases"]}
+    keys = {c["id"]: c["answer"] for c in data["cases"] if has_answer(c)}
+
+    def judged(r):  # "expected" is left out when there is no answer on file; null would mean "not stated"
+        if r["id"] not in keys:
+            return {**r, "result": NO_ANSWER}
+        return {**r, "expected": keys[r["id"]], "result": judge(r["answer"], keys[r["id"]])}
+
     return {
         "format": RUN_FORMAT,
         "made_with": made_with,
         "reader": reader,
         "cases": data["name"],
         "cases_fingerprint": fingerprint(data),
-        "results": [{**r, "expected": keys[r["id"]], "result": judge(r["answer"], keys[r["id"]])} for r in results],
+        "results": [judged(r) for r in results],
     }
 
 
@@ -90,7 +107,8 @@ def load_run(path, data):
             f"{path} was made with the cases \"{one_line(run.get('cases'))}\", not \"{one_line(data['name'])}\"")
     try:
         ids = [r["id"] for r in run["results"]]
-        complete = all(is_text(r["id"]) and r["id"].isprintable() and "expected" in r and usable(r["answer"])
+        complete = all(is_text(r["id"]) and r["id"].isprintable() and usable(r["answer"])
+                       and ("expected" in r or r.get("result") == NO_ANSWER)
                        for r in run["results"])
     except (KeyError, TypeError):
         ids, complete = [], False
@@ -102,7 +120,8 @@ def load_run(path, data):
 def count(data, run):
     """How many answers are right, wrong and "cannot read", using the answers now in the case file."""
     got = {r["id"]: r["answer"] for r in run["results"]}
-    return Counter(judge(got[c["id"]], c["answer"]) for c in data["cases"] if c["id"] in got)
+    return Counter(judge(got[c["id"]], c["answer"]) if has_answer(c) else NO_ANSWER
+                   for c in data["cases"] if c["id"] in got)
 
 
 def count_other(data, run):
@@ -123,11 +142,14 @@ def moves(data, before, now):
     found = []
     for c in data["cases"]:
         a, b = old.get(c["id"]), new.get(c["id"])
-        if a is None or b is None or same(a["answer"], b["answer"], c["answer"]):
+        if a is None or b is None or not moved(a["answer"], b["answer"], c):
             continue
-        kind = KINDS[judge(a["answer"], c["answer"]), judge(b["answer"], c["answer"])]
-        if kind == NEW_WRONG and c["answer"] is None:  # "cannot read" was the right response here
-            kind = UNFOUNDED
+        if not has_answer(c):
+            kind = UNREAD
+        else:
+            kind = KINDS[judge(a["answer"], c["answer"]), judge(b["answer"], c["answer"])]
+            if kind == NEW_WRONG and c["answer"] is None:  # "cannot read" was the right response here
+                kind = UNFOUNDED
         found.append({"kind": kind, "case": c, "before": a, "now": b})
     return sorted(found, key=lambda m: ORDER.index(m["kind"]))
 
@@ -135,7 +157,7 @@ def moves(data, before, now):
 def wrong_in_both(data, before, now):
     """Ids of cases that both runs got wrong. A plain comparison of saved outputs cannot show these."""
     old, new = ({r["id"]: r["answer"] for r in run["results"]} for run in (before, now))
-    return [c["id"] for c in data["cases"] if c["id"] in old and c["id"] in new
+    return [c["id"] for c in data["cases"] if has_answer(c) and c["id"] in old and c["id"] in new
             and judge(old[c["id"]], c["answer"]) == judge(new[c["id"]], c["answer"]) == WRONG]
 
 
@@ -147,13 +169,16 @@ def left_out(data, before, now):
 
 def key_changes(data, run):
     """Cases whose answer was changed or taken out of the case file since this run was saved."""
-    keys = {c["id"]: c["answer"] for c in data["cases"]}
+    keys = {c["id"]: show(c["answer"]) if has_answer(c) else NO_ANSWER for c in data["cases"]}
+    answers = {c["id"]: c["answer"] for c in data["cases"] if has_answer(c)}
     out = []
     for r in run["results"]:
         if r["id"] not in keys:
             out.append(f"{r['id']}: taken out of the case file")
-        elif r["expected"] != keys[r["id"]]:
-            out.append(f"{r['id']}: the case file said {show(r['expected'])}, now says {show(keys[r['id']])}")
+        elif "expected" not in r:  # no answer was on file then, so one added since is not a change
+            continue
+        elif r["id"] not in answers or r["expected"] != answers[r["id"]]:
+            out.append(f"{r['id']}: the case file said {show(r['expected'])}, now says {keys[r['id']]}")
     return out
 
 

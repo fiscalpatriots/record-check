@@ -52,6 +52,60 @@ The check of version 2 fails for one reason, trial 26. No right answer became "c
 
 The registry alone would not have shown the error. It lists 2,400 people for trial 26, so both answers differ from it. The first 20 trials, the set frozen for this comparison, would have missed it too.
 
+## Starting with no answers
+
+**This replays known answers. No new person read anything for it.** It shows that the commands for reading on demand work together on real trials. It is not evidence that people would find the same answers this way.
+
+```
+python examples/clinical_trials/worked_example.py my-folder
+```
+
+The script copies the case file into a new folder with all 50 answers, quotes and readers left out, and copies the saved answers of both versions without the judgments. It then compares them, records an answer for each trial that is flagged, and compares again. Each answer it records, with its quote and reader, is copied from `cases.json`, and its `how` begins with REPLAY. It changes nothing in this folder, and needs no download.
+
+Part of what it prints:
+
+```
+No answer on file yet: 50 of 50.
+5 answers moved.
+Needs a person to read, because the case file has no answer:
+  trial-12  PMID:32801649  https://europepmc.org/article/MED/32801649
+  trial-26  PMID:35333363  https://europepmc.org/article/MED/35333363
+  trial-29  PMID:37370135  https://europepmc.org/article/MED/37370135
+  trial-47  PMID:38729196  https://europepmc.org/article/MED/38729196
+  trial-48  PMID:33074950  https://europepmc.org/article/MED/33074950
+Readings used so far: 0. Moved answers judged automatically: 0. Moved answers still needing a person: 5.
+CHECK FAILED: 5 moved answers need a person to read. A person should look before this change goes in.
+
+Recorded for trial-26: 2393.
+Status: confirmed by one person.
+The harmful change is caught at reading 2 of 5. The same comparison again:
+  trial-26  2393 -> 1267  RIGHT ANSWER TURNED WRONG
+Readings used so far: 2. Moved answers judged automatically: 2. Moved answers still needing a person: 3.
+
+Every flagged trial now has an answer. The same comparison again:
+Readings used so far: 5. Moved answers judged automatically: 5. Moved answers still needing a person: 0.
+CHECK FAILED: 1 right answer turned wrong. A person should look before this change goes in.
+
+Random sample of 10 of 50 documents, seed 20261225, recorded in the case file.
+Readings used so far: 14. Moved answers judged automatically: 5. Moved answers still needing a person: 0.
+Random sample (seed 20261225): 10 of 10 documents confirmed. The later run is wrong on 0 of 10 cases read in it.
+```
+
+| What it shows | Number |
+|---|---|
+| Trials flagged, of 50 | 5 |
+| Readings until the change from 2,393 to 1,267 was judged harmful | 2 |
+| Readings until every flagged trial was judged | 5 |
+| More readings for a random sample of 10, one of which was already read | 9 |
+| Errors that both versions share, of 4 on file, that the sample showed | 0 |
+
+**How far to trust these numbers.**
+
+- It took two readings because trial 26 is second in the order of the file. In another order it could have been anything from one to five.
+- The comparison finds the five trials. The readings only say which one did harm.
+- The sample found none of the four errors that both versions share (trials 6, 38, 43 and 44). The seed was written into the script before its draw was looked at, and it was not changed afterwards.
+- The real person first answered 24 for trial 12, and changed that to "not stated" after seeing an AI tool's answer. The replay uses his final answer and counts one reading, although he looked twice. With his first answer, the same comparison would have called trial 12 a right answer lost, which would be a false alarm. One quick reading can be wrong, and reading on demand has nothing that would notice.
+
 ## Files
 
 | File | What it is |
@@ -59,6 +113,7 @@ The registry alone would not have shown the error. It lists 2,400 people for tri
 | `cases.json` | The 50 cases: article number, answer, supporting words, status, and the registry's number. |
 | `enrol_rule_v1.py`, `enrol_rule_v2.py` | The two rules, unchanged since they were frozen. |
 | `unit_tests_by_ai_rev1.py` | The AI tool's 14 unit tests, unchanged. |
+| `worked_example.py` | Starts with no answers and replays the ones on file. See above. |
 | `runs/` | The saved answers of both versions. The rules' own quotes are cut to 12 words. |
 | `download.py` | Fetches the abstracts from Europe PMC and checks each one. |
 | `pilot-record/` | The plan, the written behavior of the rules, the script that drew the trials, and a log of all 132 trials looked at. The second AI reading and the person's check are there too. |

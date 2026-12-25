@@ -2,7 +2,9 @@
 
 Record Check tests programs that read a stated fact out of many documents, such as how many people a study enrolled. You give it documents, questions and answers that people have read. It runs your program on every case, reports each answer as right, wrong or "cannot read," and fails the check when a right answer turns wrong or becomes "cannot read."
 
-**Status: version 0.1.0, a first working version.** AI tools wrote the code, the tests and these pages. A separate AI session, new to the project, then followed this page, tried to break the package and corrected what it found. No software professional has reviewed any of it.
+You can also start with no answers. Then it compares two versions of your program and lists the documents whose answer moved. A person reads those, and each answer they record is used in every later comparison.
+
+**Status: version 0.2.0, an early version.** AI tools wrote the code, the tests and these pages. A separate AI session, new to the project, followed this page for version 0.1.0, tried to break the package and corrected what it found. The parts added in 0.2.0, which are starting with no answers, `confirm` and `sample`, have not had even that. No outside team has tried them. No software professional has reviewed any of it.
 
 **Who read the 50 answers in the clinical trial example.** An AI tool read them first. Then one person, Khaled Alkurd, made a quick check of all 50 abstracts: he looked for the number and read the words around it, on a page that showed none of the AI tool's answers. **His first answers agreed with the AI tool's on 45 of 50.** He then looked at the other five with both answers in front of him, and the AI tool's marked as recommended, and changed all five to the AI tool's. So the independent figure is 45, not 50. He had earlier read the pilot's report, which prints numbers for seven of the trials. This was not a full read, and no second person has checked the answers.
 
@@ -43,11 +45,12 @@ Compared with the answers in the case file      before       now
 5 answers moved.
   trial-26  2393 -> 1267  RIGHT ANSWER TURNED WRONG
       note: 2393 patients randomised; 1267 is the number of men
+Readings used so far: 55. Moved answers judged automatically: 5. Moved answers still needing a person: 0.
 
 CHECK FAILED: 1 right answer turned wrong. A person should look before this change goes in.
 ```
 
-The five on a line of their own are the answers that he changed after seeing the AI tool's. The report also says that the case file changed since the runs were saved. That change is the record of who read the answers. No answer changed.
+The five on a line of their own are the answers that he changed after seeing the AI tool's. The report also says that the case file changed since the runs were saved. That change is the record of who read the answers. No answer changed. The 55 readings are his 50, and a second look at five.
 
 **3. See that the unit tests did not notice.** The same AI tool wrote 14 unit tests for both versions.
 
@@ -86,6 +89,8 @@ record-check run examples/clinical_trials/cases.json --reader examples/clinical_
 
 Record Check never passes the answer to your program. If your program crashes, ends early, or takes more than 120 seconds on a document, the check stops with exit code 2. None of these is counted as "cannot read." To change the limit, add `--timeout` and a number of seconds.
 
+**If nobody has read the documents yet,** see [Start with no answers](#start-with-no-answers) below.
+
 **Freeze the cases, then save a first run.** `verify` looks for each quote in its document. `freeze` writes a fingerprint of the case file and of every document into the case file, so that a later change shows.
 
 ```
@@ -102,12 +107,51 @@ record-check run cases.json --reader my_reader.py:read --against saved-run.json
 
 [.github/workflows/checks.yml](.github/workflows/checks.yml) shows this for GitHub Actions. To accept a change after a person has looked, save a new run without `--against`. With `--against`, a run in which any answer got worse does not replace the run it was compared with.
 
+## Start with no answers
+
+This part is new in 0.2.0 and has been tried only on this package's own examples.
+
+**1. List the documents and the question,** each with the status "no answer on file". [CASE-FILE.md](CASE-FILE.md) shows one. You write this list yourself; no command makes it yet. Then freeze it and save a run of your program as it is today.
+
+```
+record-check freeze cases.json
+record-check run cases.json --reader my_reader.py:read --save saved-run.json
+```
+
+**2. If you can, read a random sample first.** It looks for errors that your program makes today, which no comparison of two versions can show. The seed goes into the case file, so anyone can repeat the draw. Leave out `--seed` to have one made.
+
+```
+record-check sample cases.json --size 10 --seed 2027
+```
+
+**3. After a change, compare.** The report lists every document whose answer moved and that nobody has read. The check fails until someone has.
+
+```
+record-check run cases.json --reader my_reader.py:read --against saved-run.json
+```
+
+**4. Read each listed document and record what it says.** The report does not print the program's two answers, so that they do not influence the person. `--show-answers` prints them. The command asks which it was, and [CASE-FILE.md](CASE-FILE.md) says what status follows.
+
+```
+record-check confirm cases.json paper-01 --answer 120 --words "A total of 120 patients were enrolled" --who "Reader A" --how "read page 3" --saw-no-other-answer
+```
+
+If the document states no answer, write `--not-stated` in place of `--answer`.
+
+**5. Compare again.** The answers just recorded are now used, in this comparison and in every later one. Each report has a line such as:
+
+```
+Readings used so far: 5. Moved answers judged automatically: 5. Moved answers still needing a person: 0.
+```
+
+The [clinical trial example](examples/clinical_trials/README.md#starting-with-no-answers) shows these steps on 50 trials. It replays answers that were already on file.
+
 ## What stops a change
 
 | Exit code | Meaning |
 |---|---|
 | 0 | The check passed. Without a `documents` folder, `verify` looks only at the case file, and says so. |
-| 1 | The check failed. A right answer turned wrong or became "cannot read", the program now gives an answer where the document states none, or an answer in the case file was changed or taken out since the saved run. `compare` also fails when the later run leaves out a case. `verify` fails when a document has changed or does not hold the words quoted from it. |
+| 1 | The check failed. A right answer turned wrong or became "cannot read", the program now gives an answer where the document states none, an answer moved and nobody has read that document yet, or an answer in the case file was changed or taken out since the saved run. `compare` also fails when the later run leaves out a case. `verify` fails when a document has changed or does not hold the words quoted from it. |
 | 2 | The check could not be run, for example because a document is missing, the program crashed, or the case file no longer matches its fingerprint. |
 
 `--fail-on` sets which moved answers fail the check. Every answer that moved is listed whatever you choose, and right answers that became "cannot read" are also named on a line of their own.
@@ -119,6 +163,8 @@ record-check run cases.json --reader my_reader.py:read --against saved-run.json
 | `--fail-on worse` | fails | fails | fails | passes |
 | `--fail-on any` | fails | fails | fails | fails |
 
+A moved answer with none on file fails the check under every option, because nobody can say yet whether it did harm.
+
 Choose `wrong-only` if your team accepts a program that reads less, as long as it does not read wrongly. When the check passes although answers got worse, its last line says so.
 
 `--fail-on any` is a plain comparison of saved outputs, which needs no confirmed answers and would have caught this rewrite too. The answers add two things: they show which of the five moves did harm, and they show the four trials that both versions got wrong.
@@ -127,6 +173,10 @@ Choose `wrong-only` if your team accepts a program that reads less, as long as i
 
 - **The evidence is small.** The example here has 50 trials, one rewrite and one harmful change. It does not show that this check finds more than a plain comparison, or that confirming answers pays for itself.
 - **A second pilot did not settle that either.** On 25 December 2026, AI tools made 24 more rewrites of version 1 and ran and counted the test on the same 50 trials. No person has checked it, and its files are not in this package. Of the 23 rewrites that ran, four turned a right answer wrong. One of them repeated the 2,393 to 1,267 error while passing all of its own tests. Record Check caught all four, but so did a plain comparison of outputs, which needs no confirmed answers. The plain comparison also gave five false warnings and left 169 answers to inspect, against none and 32 for Record Check. A narrower comparison, which looks only at numbers replaced by other numbers, caught all four too, with two false warnings and 40 answers to inspect, and nothing to confirm first. The answers on file also decided what counted as harm, which favors Record Check. Its figures were counted under the setting now called `wrong-only`, not today's default. Four harmful rewrites are too few to settle anything.
+- **Reading on demand has not been shown to work better.** The commands work together on one example, with answers that were already known. That example does not show how people would do with real documents, and a wrong reading would be trusted in every later comparison.
+- **A comparison cannot find what did not move.** Reading only flagged documents leaves errors that both versions share. The random sample is there for those, but a small one can miss them. In the trial example, 10 documents showed none of the four.
+- **It believes what it is told about a reading.** `confirm` does not know what a person had seen, and it does not know a name is real. It does not keep the first answer of a second reader who disagrees; it only refuses it. Settling a difference is left to you.
+- **One person at a time.** If two people run `confirm` on the same file at the same moment, one entry can be lost.
 - **One kind of worse answer passes by default.** If the document states the answer, and the program used to say "cannot read" but now gives a wrong one, the check lists it and passes. To stop on these, use `--fail-on worse`.
 - **The example answers had one quick check by one person.** The AI tool that first read them also wrote both rules, and it had seen the registry numbers. The person who checked them owns this project, and five of his first answers were different. Do not use them as a standard for other work.
 - **"Right" means equal to the case file.** If the case file is wrong, so is the report. Every report says so, whoever confirmed the answers. It begins with how many were confirmed, by how many people, and how many only after the person had seen another answer. It does not say how carefully they read; `read_by` in the case file does.
@@ -137,7 +187,7 @@ Choose `wrong-only` if your team accepts a program that reads less, as long as i
 - **Few cases miss things.** The first 20 trials alone would have missed this error.
 - **Text only.** Documents must be plain UTF-8 text files, so convert PDFs first. It does not handle scanned images. Boxes work only if they appear in the text, such as `[X] Yes`.
 - **One fact at a time.** Each answer is one number or one short text, and it must match exactly. The tool does not judge a study's reasoning.
-- **Not tested widely.** On 25 December 2026 the tests passed on GitHub's Windows, Mac and Linux machines, with Python 3.9 and 3.14 on each, and the trial example passed there on Linux. Before that, it was run by hand on Windows 10 with Python 3.9, 3.11 and 3.12. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
+- **Not tested widely.** On 25 December 2026 the tests passed on GitHub's Windows, Mac and Linux machines, with Python 3.9 and 3.14 on each, and the trial example passed there on Linux. That was version 0.1.0, before later changes; 0.2.0 has been run only on Windows 10 with Python 3.9. Before that, 0.1.0 was run by hand on Windows 10 with Python 3.9, 3.11 and 3.12. No person new to it has timed the five minutes; the commands in steps 1 to 4 took less than one minute on the machine used.
 
 To run the tests of the package, type `python -m unittest` in this folder. They need no download and took about half a minute.
 
@@ -145,7 +195,10 @@ To run the tests of the package, type `python -m unittest` in this folder. They 
 
 - Answers confirmed by two people. There are none yet.
 - An example from a second field. The planned one is audit reports.
-- A tool for drawing cases, for two people to read them separately, or for settling their differences.
+- A page for two people to read documents separately, or a way to settle their differences. `confirm` records one reading at a time.
+- A command that makes the first list of documents, or that changes many cases at once.
+- An estimate of the error rate from the random sample, with its margin. The report only counts.
+- A tested rule for how much to read up front and how much on demand.
 - Counts of false warnings by number of cases, and any test with AI models.
 - A copy on the Python Package Index. Install it from this folder.
 
