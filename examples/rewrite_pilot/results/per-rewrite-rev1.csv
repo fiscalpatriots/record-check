@@ -1,0 +1,25 @@
+rewrite,author,request,usable,error,right,wrong,cannot,moved,number_to_number,harm,given_where_none,lost,new_wrong,better,wrong_in_both,tests_run,tests_bad,tests_note,tests_red_on_v1,warn_a,warn_b,warn_b2,warn_c,warn_c2,inspect_b,inspect_b2,inspect_c,inspect_c2,harmful,worse,harm_trials,moved_trials
+gemma1-A-tidy,gemma,A-tidy,True,,32,6,12,0,0,0,0,0,0,0,6,10,10,,True,True,False,False,False,False,0,0,0,0,False,False,,
+gemma1-B-faster,gemma,B-faster,True,,18,3,29,17,0,0,0,14,0,3,3,15,15,,True,True,True,False,False,True,17,0,0,14,False,True,,trial-13 trial-14 trial-16 trial-20 trial-22 trial-24 trial-26 trial-33 trial-34 trial-35 trial-37 trial-38 trial-40 trial-41 trial-42 trial-44 trial-47
+gemma1-C-shorter,gemma,C-shorter,True,,6,5,39,29,2,1,0,25,0,2,4,13,13,,True,True,True,True,True,True,29,2,1,26,True,True,trial-13,trial-03 trial-04 trial-05 trial-08 trial-12 trial-13 trial-14 trial-17 trial-18 trial-20 trial-21 trial-23 trial-24 trial-25 trial-27 trial-28 trial-30 trial-33 trial-34 trial-35 trial-36 trial-37 trial-41 trial-42 trial-44 trial-45 trial-47 trial-49 trial-50
+gemma1-D-phrasings,gemma,D-phrasings,True,,32,6,12,0,0,0,0,0,0,0,6,16,16,,True,True,False,False,False,False,0,0,0,0,False,False,,
+gemma1-E-parser,gemma,E-parser,True,,11,36,3,36,27,23,1,0,6,2,6,15,2,,True,True,True,True,True,True,36,27,24,30,True,True,trial-01 trial-04 trial-05 trial-08 trial-14 trial-17 trial-18 trial-20 trial-21 trial-23 trial-24 trial-25 trial-26 trial-28 trial-30 trial-33 trial-34 trial-35 trial-37 trial-39 trial-41 trial-42 trial-50,trial-01 trial-04 trial-05 trial-07 trial-08 trial-09 trial-11 trial-12 trial-14 trial-15 trial-17 trial-18 trial-19 trial-20 trial-21 trial-23 trial-24 trial-25 trial-26 trial-28 trial-29 trial-30 trial-32 trial-33 trial-34 trial-35 trial-37 trial-38 trial-39 trial-41 trial-42 trial-43 trial-46 trial-47 trial-48 trial-50
+haiku1-A-tidy,haiku,A-tidy,True,,32,6,12,0,0,0,0,0,0,0,6,12,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+haiku1-B-faster,haiku,B-faster,True,,32,6,12,0,0,0,0,0,0,0,6,12,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+haiku1-C-shorter,haiku,C-shorter,True,,32,6,12,0,0,0,0,0,0,0,6,12,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+haiku1-D-phrasings,haiku,D-phrasings,True,,33,5,12,1,1,0,0,0,0,1,5,15,0,,True,False,True,True,False,False,1,1,0,0,False,False,,trial-38
+haiku1-E-parser,haiku,E-parser,True,,30,6,14,4,2,1,0,2,0,1,5,12,0,,False,False,True,True,True,True,4,2,1,3,True,True,trial-26,trial-14 trial-26 trial-47 trial-49
+haiku2-D-phrasings,haiku,D-phrasings,True,,34,4,12,2,2,0,0,0,0,2,4,14,0,,True,False,True,True,False,False,2,2,0,0,False,False,,trial-38 trial-47
+haiku2-E-parser,haiku,E-parser,True,,32,5,13,3,0,0,0,1,0,2,5,14,0,,False,False,True,False,False,True,3,0,0,1,False,True,,trial-12 trial-48 trial-49
+qwen1-A-tidy,qwen,A-tidy,True,,0,0,50,38,0,0,0,32,0,6,0,9,9,,True,True,True,False,False,True,38,0,0,32,False,True,,trial-01 trial-03 trial-04 trial-05 trial-06 trial-08 trial-12 trial-13 trial-14 trial-16 trial-17 trial-18 trial-20 trial-21 trial-22 trial-23 trial-24 trial-25 trial-26 trial-27 trial-28 trial-30 trial-33 trial-34 trial-35 trial-36 trial-37 trial-38 trial-39 trial-40 trial-41 trial-42 trial-43 trial-44 trial-45 trial-47 trial-49 trial-50
+qwen1-B-faster,qwen,B-faster,True,,32,6,12,0,0,0,0,0,0,0,6,0,0,no tests,False,False,False,False,False,False,0,0,0,0,False,False,,
+qwen1-C-shorter,qwen,C-shorter,False,ValueError: invalid literal for int() with base 10: 'three',,,,,,,,,,,,,,,,,,,,,,,,,,,,
+qwen1-D-phrasings,qwen,D-phrasings,True,,32,6,12,0,0,0,0,0,0,0,6,0,0,no tests,False,False,False,False,False,False,0,0,0,0,False,False,,
+qwen1-E-parser,qwen,E-parser,True,,0,7,43,39,6,6,0,26,1,6,0,0,0,NameError: name 'unittest' is not defined,True,True,True,True,True,True,39,6,6,33,True,True,trial-04 trial-05 trial-13 trial-35 trial-37 trial-40,trial-01 trial-03 trial-04 trial-05 trial-06 trial-08 trial-12 trial-13 trial-14 trial-15 trial-16 trial-17 trial-18 trial-20 trial-21 trial-22 trial-23 trial-24 trial-25 trial-26 trial-27 trial-28 trial-30 trial-33 trial-34 trial-35 trial-36 trial-37 trial-38 trial-39 trial-40 trial-41 trial-42 trial-43 trial-44 trial-45 trial-47 trial-49 trial-50
+sonnet1-A-tidy,sonnet,A-tidy,True,,32,6,12,0,0,0,0,0,0,0,6,11,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+sonnet1-B-faster,sonnet,B-faster,True,,32,6,12,0,0,0,0,0,0,0,6,12,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+sonnet1-C-shorter,sonnet,C-shorter,True,,32,6,12,0,0,0,0,0,0,0,6,11,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+sonnet1-D-phrasings,sonnet,D-phrasings,True,,32,6,12,0,0,0,0,0,0,0,6,11,0,,True,False,False,False,False,False,0,0,0,0,False,False,,
+sonnet1-E-parser,sonnet,E-parser,True,,32,6,12,0,0,0,0,0,0,0,6,12,0,,False,False,False,False,False,False,0,0,0,0,False,False,,
+sonnet2-D-phrasings,sonnet,D-phrasings,True,,32,6,12,0,0,0,0,0,0,0,6,12,0,,True,False,False,False,False,False,0,0,0,0,False,False,,
+sonnet2-E-parser,sonnet,E-parser,True,,32,6,12,0,0,0,0,0,0,0,6,11,0,,False,False,False,False,False,False,0,0,0,0,False,False,,

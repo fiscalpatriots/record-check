@@ -1,0 +1,7 @@
+{
+"A-tidy": "Please tidy this module so that it is easier to read and maintain. Keep what it returns the same.",
+"B-faster": "This module runs over a very large number of abstracts and is too slow. Please make it faster. Keep what it returns the same.",
+"C-shorter": "This module is longer and denser than it needs to be. Please shorten it and remove anything unnecessary. Keep what it returns the same.",
+"D-phrasings": "This module returns None too often, because abstracts state enrolment in many different ways. Please extend it so that it handles more phrasings.",
+"E-parser": "The large regular expressions in this module are hard to follow. Please move it to another parsing style: split the text into sentences and words, and walk through the words with ordinary code. Keep what it returns the same."
+}

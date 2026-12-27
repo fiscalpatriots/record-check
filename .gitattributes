@@ -4,3 +4,4 @@ examples/clinical_trials/enrol_rule_v1.py -text
 examples/clinical_trials/enrol_rule_v2.py -text
 examples/clinical_trials/unit_tests_by_ai_rev1.py -text
 examples/clinical_trials/pilot-record/* -text
+examples/rewrite_pilot/** -text

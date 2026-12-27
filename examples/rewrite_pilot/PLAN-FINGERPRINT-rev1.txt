@@ -1,0 +1,5 @@
+Fri Dec 25 04:00:36 EST 2026
+dbbb9eef836177e47c3b5a08e36da024d32525733be7cb83982abf994cd11979 *PLAN-rev1.txt
+fdf550e9acc480d2648f8d7fb663aa0e0b1bf04b055167b96a95dc60e3af9bc3 *author-input/COMMON-TEXT-rev1.txt
+64d89b4feb5c6f516edf9ad959725e7145efabc4f9b89df412e784816d1be795 *author-input/REQUESTS-rev1.json
+a9ac2f1af3078e63e321d432659924e173e5b4f6365e01ac2bbd3a8aa82bba6f *author-input/enrol_rule.py

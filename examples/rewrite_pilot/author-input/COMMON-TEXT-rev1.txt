@@ -1,0 +1,2 @@
+Rules for the module: Python 3.9, standard library only, no file or network use. It must keep a function read(text) that returns (number or None, reason, quoted words).
+Also write unit tests for your version with the unittest module: 8 to 15 test cases that call read(text) on short made-up sentences and check the number it returns. The test file must begin with: from enrol_rule import read

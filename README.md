@@ -76,6 +76,10 @@ record-check run examples/clinical_trials/cases.json --reader examples/clinical_
 
 [examples/clinical_trials](examples/clinical_trials/README.md) explains the pilot and where each number comes from.
 
+[examples/rewrite_pilot](examples/rewrite_pilot/README.md) holds 24 more AI rewrites of the same rule, with one command that recounts the results.
+
+[An AI rewrite scored better and still broke a right answer](docs/what-an-ai-rewrite-broke.md) tells the story of both pilots in plain words.
+
 ## Test your own program
 
 **Choose where to work.** Keep the environment on and go to the folder of your own project. If your program has an environment of its own, turn that one on instead, and install Record Check there with `pip install` and the path of this folder.
@@ -172,7 +176,7 @@ Choose `wrong-only` if your team accepts a program that reads less, as long as i
 ## Limits
 
 - **The evidence is small.** The example here has 50 trials, one rewrite and one harmful change. It does not show that this check finds more than a plain comparison, or that confirming answers pays for itself.
-- **A second pilot did not settle that either.** On 25 December 2026, AI tools made 24 more rewrites of version 1 and ran and counted the test on the same 50 trials. No person has checked it, and its files are not in this package. Of the 23 rewrites that ran, four turned a right answer wrong. One of them repeated the 2,393 to 1,267 error while passing all of its own tests. Record Check caught all four, but so did a plain comparison of outputs, which needs no confirmed answers. The plain comparison also gave five false warnings and left 169 answers to inspect, against none and 32 for Record Check. A narrower comparison, which looks only at numbers replaced by other numbers, caught all four too, with two false warnings and 40 answers to inspect, and nothing to confirm first. The answers on file also decided what counted as harm, which favors Record Check. Its figures were counted under the setting now called `wrong-only`, not today's default. Four harmful rewrites are too few to settle anything.
+- **A second pilot did not settle that either.** On 25 December 2026, AI tools made 24 more rewrites of version 1 and ran and counted the test on the same 50 trials. No person has checked its counts. Its plan, rewrites and saved answers are in [examples/rewrite_pilot](examples/rewrite_pilot/README.md), and `python examples/rewrite_pilot/tables.py` recounts them. Of the 23 rewrites that ran, four turned a right answer wrong. Three more only made right answers unreadable, so seven did harm if a lost answer counts as harm. One of them repeated the 2,393 to 1,267 error while passing all of its own tests. Record Check caught all four, but so did a plain comparison of outputs, which needs no confirmed answers. The plain comparison also gave five false warnings and left 169 answers to inspect, against none and 32 for Record Check. A narrower comparison, which looks only at numbers replaced by other numbers, caught all four too, with two false warnings and 40 answers to inspect, and nothing to confirm first. The answers on file also decided what counted as harm, which favors Record Check. Its figures were counted under the setting now called `wrong-only`, not today's default. Four harmful rewrites are too few to settle anything.
 - **Reading on demand has not been shown to work better.** The commands work together on one example, with answers that were already known. That example does not show how people would do with real documents, and a wrong reading would be trusted in every later comparison.
 - **A comparison cannot find what did not move.** Reading only flagged documents leaves errors that both versions share. The random sample is there for those, but a small one can miss them. In the trial example, 10 documents showed none of the four.
 - **It believes what it is told about a reading.** `confirm` does not know what a person had seen, and it does not know a name is real. It does not keep the first answer of a second reader who disagrees; it only refuses it. Settling a difference is left to you.
@@ -199,7 +203,7 @@ To run the tests of the package, type `python -m unittest` in this folder. They 
 - A command that makes the first list of documents, or that changes many cases at once.
 - An estimate of the error rate from the random sample, with its margin. The report only counts.
 - A tested rule for how much to read up front and how much on demand.
-- Counts of false warnings by number of cases, and any test with AI models.
+- Counts of false warnings by number of cases, and any test of an AI model used as the reader.
 - A copy on the Python Package Index. Install it from this folder.
 
 ## License
